@@ -1,119 +1,67 @@
 // Google Drive Integration for MDRRMO Pio Duran
-// Using the google-drive connector blueprint
+// Using the google-drive connector blueprint with shared token manager
 
-import { google } from 'googleapis';
-import type { DriveFolder, DriveFile, GalleryImage } from '@shared/schema';
+import { google } from "googleapis";
+import type { DriveFolder, DriveFile, GalleryImage } from "@shared/schema";
+import { getGoogleDriveToken } from "./google-token-manager";
+import { Readable } from "stream";
 
-const DOCUMENTS_ROOT_FOLDER_ID = '15_xiFeXu_vdIe2CYrjGaRCAho2OqhGvo';
+const DOCUMENTS_ROOT_FOLDER_ID = "15_xiFeXu_vdIe2CYrjGaRCAho2OqhGvo";
+const GALLERY_ROOT_FOLDER_ID = "1O1WlCjMvZ5lVcrOIGNMlBY4ZuQ-zEarg";
 
 const MAP_FOLDER_IDS = {
-  administrative: '1Wh2wSQuyzHiz25Vbr4ICETj18RRUEpvi',
-  topographic: '1Y01dJR_YJdixvsi_B9Xs7nQaXD31_Yn2',
-  'land-use': '1yQmtrKfKiMOFA933W0emzeGoexMpUDGM',
-  hazards: '16xy_oUAr6sWb3JE9eNrxYJdAMDRKGYLn',
-  other: '1MI1aO_-gQwsRbSJsfHY2FI4AOz9Jney1',
+  administrative: "1Wh2wSQuyzHiz25Vbr4ICETj18RRUEpvi",
+  topographic: "1Y01dJR_YJdixvsi_B9Xs7nQaXD31_Yn2",
+  "land-use": "1yQmtrKfKiMOFA933W0emzeGoexMpUDGM",
+  hazards: "16xy_oUAr6sWb3JE9eNrxYJdAMDRKGYLn",
+  other: "1MI1aO_-gQwsRbSJsfHY2FI4AOz9Jney1",
 };
 
-let connectionSettings: any = null;
-let lastFetchTime = 0;
-
-async function getAccessToken(): Promise<string> {
-  const now = Date.now();
-  
-  if (connectionSettings && 
-      connectionSettings.settings?.expires_at && 
-      new Date(connectionSettings.settings.expires_at).getTime() > now + 60000) {
-    return connectionSettings.settings.access_token;
-  }
-
-  if (now - lastFetchTime < 5000) {
-    throw new Error('Token fetch rate limited');
-  }
-  
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  const xReplitToken = process.env.REPL_IDENTITY 
-    ? 'repl ' + process.env.REPL_IDENTITY 
-    : process.env.WEB_REPL_RENEWAL 
-    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
-    : null;
-
-  if (!xReplitToken || !hostname) {
-    throw new Error('Replit connector environment not available');
-  }
-
-  lastFetchTime = now;
-
-  const response = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=google-drive',
-    {
-      headers: {
-        'Accept': 'application/json',
-        'X_REPLIT_TOKEN': xReplitToken
-      }
-    }
-  );
-  
-  if (!response.ok) {
-    throw new Error(`Connector fetch failed: ${response.status}`);
-  }
-  
-  const data = await response.json();
-  connectionSettings = data.items?.[0];
-
-  const accessToken = connectionSettings?.settings?.access_token || 
-                      connectionSettings?.settings?.oauth?.credentials?.access_token;
-
-  if (!connectionSettings || !accessToken) {
-    throw new Error('Google Drive connector not configured. Please connect your Google Drive in the integrations panel.');
-  }
-  
-  return accessToken;
-}
+const PANORAMA_MAP_FOLDER_ID = "1tsbcsTEfg5RLHLJLYXR41avy9SrajsqM";
 
 async function getGoogleDriveClient() {
-  const accessToken = await getAccessToken();
+  const accessToken = await getGoogleDriveToken();
 
   const oauth2Client = new google.auth.OAuth2();
   oauth2Client.setCredentials({
-    access_token: accessToken
+    access_token: accessToken,
   });
 
-  return google.drive({ version: 'v3', auth: oauth2Client });
+  return google.drive({ version: "v3", auth: oauth2Client });
 }
-
-
 
 export async function getDocumentFolders(): Promise<DriveFolder[]> {
   try {
     const drive = await getGoogleDriveClient();
-    
+
     // Fetch only folders from the specific root folder
     const response = await drive.files.list({
       q: `'${DOCUMENTS_ROOT_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
-      fields: 'files(id, name)',
+      fields: "files(id, name)",
       pageSize: 100,
-      orderBy: 'name',
+      orderBy: "name",
     });
 
     const folders = response.data.files || [];
-    
+
     if (folders.length === 0) {
-      console.warn('No folders found in the specified Google Drive folder');
+      console.warn("No folders found in the specified Google Drive folder");
       return [];
     }
-    
+
     // Fetch all files from the root folder (not from subfolders)
     const filesResponse = await drive.files.list({
       q: `'${DOCUMENTS_ROOT_FOLDER_ID}' in parents and mimeType!='application/vnd.google-apps.folder' and trashed=false`,
-      fields: 'files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink, createdTime, modifiedTime, size)',
+      fields:
+        "files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink, createdTime, modifiedTime, size)",
       pageSize: 500,
-      orderBy: 'name',
+      orderBy: "name",
     });
 
     const allFiles = filesResponse.data.files || [];
 
     // Create folder structure
-    const result: DriveFolder[] = folders.map(folder => ({
+    const result: DriveFolder[] = folders.map((folder) => ({
       id: folder.id!,
       name: folder.name!,
       files: [],
@@ -123,8 +71,8 @@ export async function getDocumentFolders(): Promise<DriveFolder[]> {
     if (allFiles.length > 0) {
       result.unshift({
         id: DOCUMENTS_ROOT_FOLDER_ID,
-        name: 'All Documents',
-        files: allFiles.map(file => ({
+        name: "All Documents",
+        files: allFiles.map((file) => ({
           id: file.id!,
           name: file.name!,
           mimeType: file.mimeType!,
@@ -140,12 +88,14 @@ export async function getDocumentFolders(): Promise<DriveFolder[]> {
 
     return result;
   } catch (error) {
-    console.error('Error fetching document folders from Google Drive:', error);
+    console.error("Error fetching document folders from Google Drive:", error);
     throw error;
   }
 }
 
-export async function getMapFolderContents(mapType: keyof typeof MAP_FOLDER_IDS): Promise<DriveFolder[]> {
+export async function getMapFolderContents(
+  mapType: keyof typeof MAP_FOLDER_IDS,
+): Promise<DriveFolder[]> {
   const folderId = MAP_FOLDER_IDS[mapType];
   if (!folderId) {
     throw new Error(`Unknown map type: ${mapType}`);
@@ -153,21 +103,22 @@ export async function getMapFolderContents(mapType: keyof typeof MAP_FOLDER_IDS)
 
   try {
     const drive = await getGoogleDriveClient();
-    
+
     const foldersResponse = await drive.files.list({
       q: `'${folderId}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
-      fields: 'files(id, name)',
+      fields: "files(id, name)",
       pageSize: 100,
-      orderBy: 'name',
+      orderBy: "name",
     });
 
     const folders = foldersResponse.data.files || [];
-    
+
     const filesInRootResponse = await drive.files.list({
       q: `'${folderId}' in parents and mimeType!='application/vnd.google-apps.folder' and trashed=false`,
-      fields: 'files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink)',
+      fields:
+        "files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink)",
       pageSize: 100,
-      orderBy: 'name',
+      orderBy: "name",
     });
 
     const rootFiles = filesInRootResponse.data.files || [];
@@ -177,8 +128,8 @@ export async function getMapFolderContents(mapType: keyof typeof MAP_FOLDER_IDS)
     if (rootFiles.length > 0) {
       result.push({
         id: folderId,
-        name: 'Root Files',
-        files: rootFiles.map(file => ({
+        name: "Root Files",
+        files: rootFiles.map((file) => ({
           id: file.id!,
           name: file.name!,
           mimeType: file.mimeType!,
@@ -193,13 +144,14 @@ export async function getMapFolderContents(mapType: keyof typeof MAP_FOLDER_IDS)
       folders.map(async (folder) => {
         const filesResponse = await drive.files.list({
           q: `'${folder.id}' in parents and trashed=false`,
-          fields: 'files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink)',
+          fields:
+            "files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink)",
           pageSize: 100,
         });
 
         const subFoldersResponse = await drive.files.list({
           q: `'${folder.id}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
-          fields: 'files(id, name)',
+          fields: "files(id, name)",
           pageSize: 50,
         });
 
@@ -207,8 +159,8 @@ export async function getMapFolderContents(mapType: keyof typeof MAP_FOLDER_IDS)
           id: folder.id!,
           name: folder.name!,
           files: (filesResponse.data.files || [])
-            .filter(f => f.mimeType !== 'application/vnd.google-apps.folder')
-            .map(file => ({
+            .filter((f) => f.mimeType !== "application/vnd.google-apps.folder")
+            .map((file) => ({
               id: file.id!,
               name: file.name!,
               mimeType: file.mimeType!,
@@ -216,12 +168,12 @@ export async function getMapFolderContents(mapType: keyof typeof MAP_FOLDER_IDS)
               webContentLink: file.webContentLink || undefined,
               thumbnailLink: file.thumbnailLink || undefined,
             })),
-          subfolders: (subFoldersResponse.data.files || []).map(sf => ({
+          subfolders: (subFoldersResponse.data.files || []).map((sf) => ({
             id: sf.id!,
             name: sf.name!,
           })),
         };
-      })
+      }),
     );
 
     result.push(...folderContents);
@@ -233,25 +185,28 @@ export async function getMapFolderContents(mapType: keyof typeof MAP_FOLDER_IDS)
   }
 }
 
-export async function getSubfolderContents(folderId: string): Promise<DriveFolder> {
+export async function getSubfolderContents(
+  folderId: string,
+): Promise<DriveFolder> {
   try {
     const drive = await getGoogleDriveClient();
-    
+
     const folderInfo = await drive.files.get({
       fileId: folderId,
-      fields: 'id, name',
+      fields: "id, name",
     });
 
     const filesResponse = await drive.files.list({
       q: `'${folderId}' in parents and trashed=false`,
-      fields: 'files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink)',
+      fields:
+        "files(id, name, mimeType, webViewLink, webContentLink, thumbnailLink)",
       pageSize: 100,
-      orderBy: 'name',
+      orderBy: "name",
     });
 
     const subFoldersResponse = await drive.files.list({
       q: `'${folderId}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
-      fields: 'files(id, name)',
+      fields: "files(id, name)",
       pageSize: 50,
     });
 
@@ -259,8 +214,8 @@ export async function getSubfolderContents(folderId: string): Promise<DriveFolde
       id: folderInfo.data.id!,
       name: folderInfo.data.name!,
       files: (filesResponse.data.files || [])
-        .filter(f => f.mimeType !== 'application/vnd.google-apps.folder')
-        .map(file => ({
+        .filter((f) => f.mimeType !== "application/vnd.google-apps.folder")
+        .map((file) => ({
           id: file.id!,
           name: file.name!,
           mimeType: file.mimeType!,
@@ -268,38 +223,38 @@ export async function getSubfolderContents(folderId: string): Promise<DriveFolde
           webContentLink: file.webContentLink || undefined,
           thumbnailLink: file.thumbnailLink || undefined,
         })),
-      subfolders: (subFoldersResponse.data.files || []).map(sf => ({
+      subfolders: (subFoldersResponse.data.files || []).map((sf) => ({
         id: sf.id!,
         name: sf.name!,
       })),
     };
   } catch (error) {
-    console.error('Error fetching subfolder contents:', error);
+    console.error("Error fetching subfolder contents:", error);
     throw error;
   }
 }
 
 export async function getAdministrativeMaps(): Promise<DriveFolder[]> {
-  return getMapFolderContents('administrative');
+  return getMapFolderContents("administrative");
 }
 
 export async function getGalleryFolders(): Promise<DriveFolder[]> {
   try {
     const drive = await getGoogleDriveClient();
-    const GALLERY_ROOT_FOLDER_ID = '111ShUKgBwTA1qre5JjVelfzNSddQqa23';
-    
+    const GALLERY_ROOT_FOLDER_ID = "1O1WlCjMvZ5lVcrOIGNMlBY4ZuQ-zEarg";
+
     // Fetch sub-folders (first level)
     const response = await drive.files.list({
       q: `'${GALLERY_ROOT_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
-      fields: 'files(id, name)',
+      fields: "files(id, name)",
       pageSize: 100,
-      orderBy: 'name',
+      orderBy: "name",
     });
 
     const folders = response.data.files || [];
-    
+
     if (folders.length === 0) {
-      console.warn('No sub-folders found in gallery root folder');
+      console.warn("No sub-folders found in gallery root folder");
       return [];
     }
 
@@ -308,48 +263,53 @@ export async function getGalleryFolders(): Promise<DriveFolder[]> {
       folders.map(async (folder) => {
         const subFoldersResponse = await drive.files.list({
           q: `'${folder.id}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
-          fields: 'files(id, name)',
+          fields: "files(id, name)",
           pageSize: 100,
-          orderBy: 'name',
+          orderBy: "name",
         });
 
-        const subFolders = (subFoldersResponse.data.files || []).map(subFolder => ({
-          id: subFolder.id!,
-          name: subFolder.name!,
-        }));
+        const subFolders = (subFoldersResponse.data.files || []).map(
+          (subFolder) => ({
+            id: subFolder.id!,
+            name: subFolder.name!,
+          }),
+        );
 
         return {
           id: folder.id!,
           name: folder.name!,
           subfolders: subFolders,
         };
-      })
+      }),
     );
 
     return result;
   } catch (error) {
-    console.error('Error fetching gallery folders from Google Drive:', error);
+    console.error("Error fetching gallery folders from Google Drive:", error);
     throw error;
   }
 }
 
-export async function getGalleryImages(folderId: string): Promise<GalleryImage[]> {
+export async function getGalleryImages(
+  folderId: string,
+): Promise<GalleryImage[]> {
   if (!folderId) {
-    throw new Error('Folder ID is required');
+    throw new Error("Folder ID is required");
   }
-  
+
   try {
     const drive = await getGoogleDriveClient();
-    
+
     const response = await drive.files.list({
       q: `'${folderId}' in parents and (mimeType contains 'image/') and trashed=false`,
-      fields: 'files(id, name, thumbnailLink, webViewLink, webContentLink, description, createdTime)',
+      fields:
+        "files(id, name, thumbnailLink, webViewLink, webContentLink, description, createdTime)",
       pageSize: 100,
     });
 
     const files = response.data.files || [];
 
-    return files.map(file => ({
+    return files.map((file) => ({
       id: file.id!,
       name: file.name!,
       thumbnailLink: file.thumbnailLink || undefined,
@@ -360,19 +320,19 @@ export async function getGalleryImages(folderId: string): Promise<GalleryImage[]
       folder: folderId,
     }));
   } catch (error) {
-    console.error('Error fetching gallery images from Google Drive:', error);
+    console.error("Error fetching gallery images from Google Drive:", error);
     throw error;
   }
 }
 
 export async function deleteGalleryImages(imageIds: string[]): Promise<void> {
   if (!imageIds || imageIds.length === 0) {
-    throw new Error('Image IDs are required');
+    throw new Error("Image IDs are required");
   }
-  
+
   try {
     const drive = await getGoogleDriveClient();
-    
+
     await Promise.all(
       imageIds.map(async (fileId) => {
         await drive.files.update({
@@ -381,22 +341,25 @@ export async function deleteGalleryImages(imageIds: string[]): Promise<void> {
             trashed: true,
           },
         });
-      })
+      }),
     );
   } catch (error) {
-    console.error('Error deleting gallery images from Google Drive:', error);
+    console.error("Error deleting gallery images from Google Drive:", error);
     throw error;
   }
 }
 
-export async function renameGalleryImage(imageId: string, newName: string): Promise<void> {
+export async function renameGalleryImage(
+  imageId: string,
+  newName: string,
+): Promise<void> {
   if (!imageId || !newName) {
-    throw new Error('Image ID and new name are required');
+    throw new Error("Image ID and new name are required");
   }
-  
+
   try {
     const drive = await getGoogleDriveClient();
-    
+
     await drive.files.update({
       fileId: imageId,
       requestBody: {
@@ -404,7 +367,281 @@ export async function renameGalleryImage(imageId: string, newName: string): Prom
       },
     });
   } catch (error) {
-    console.error('Error renaming gallery image:', error);
+    console.error("Error renaming gallery image:", error);
+    throw error;
+  }
+}
+
+// File upload functions for Documents
+export async function uploadDocumentFile(
+  fileName: string,
+  mimeType: string,
+  fileBuffer: Buffer,
+  folderId?: string
+): Promise<DriveFile> {
+  try {
+    const drive = await getGoogleDriveClient();
+    const targetFolderId = folderId || DOCUMENTS_ROOT_FOLDER_ID;
+
+    const response = await drive.files.create({
+      requestBody: {
+        name: fileName,
+        parents: [targetFolderId],
+      },
+      media: {
+        mimeType,
+        body: Readable.from(fileBuffer),
+      },
+      fields: "id, name, mimeType, webViewLink, webContentLink, thumbnailLink, createdTime, modifiedTime, size",
+    });
+
+    return {
+      id: response.data.id!,
+      name: response.data.name!,
+      mimeType: response.data.mimeType!,
+      webViewLink: response.data.webViewLink || undefined,
+      webContentLink: response.data.webContentLink || undefined,
+      thumbnailLink: response.data.thumbnailLink || undefined,
+      createdTime: response.data.createdTime || undefined,
+      modifiedTime: response.data.modifiedTime || undefined,
+      size: response.data.size || undefined,
+    };
+  } catch (error) {
+    console.error("Error uploading document file:", error);
+    throw error;
+  }
+}
+
+// Create folder in documents
+export async function createDocumentFolder(
+  folderName: string,
+  parentFolderId?: string
+): Promise<{ id: string; name: string }> {
+  try {
+    const drive = await getGoogleDriveClient();
+    const targetParentId = parentFolderId || DOCUMENTS_ROOT_FOLDER_ID;
+
+    const response = await drive.files.create({
+      requestBody: {
+        name: folderName,
+        mimeType: "application/vnd.google-apps.folder",
+        parents: [targetParentId],
+      },
+      fields: "id, name",
+    });
+
+    return {
+      id: response.data.id!,
+      name: response.data.name!,
+    };
+  } catch (error) {
+    console.error("Error creating document folder:", error);
+    throw error;
+  }
+}
+
+// Rename file or folder
+export async function renameDocumentFile(
+  fileId: string,
+  newName: string
+): Promise<void> {
+  try {
+    const drive = await getGoogleDriveClient();
+
+    await drive.files.update({
+      fileId,
+      requestBody: {
+        name: newName,
+      },
+    });
+  } catch (error) {
+    console.error("Error renaming document file:", error);
+    throw error;
+  }
+}
+
+// Delete file or folder
+export async function deleteDocumentFile(fileId: string): Promise<void> {
+  try {
+    const drive = await getGoogleDriveClient();
+
+    await drive.files.update({
+      fileId,
+      requestBody: {
+        trashed: true,
+      },
+    });
+  } catch (error) {
+    console.error("Error deleting document file:", error);
+    throw error;
+  }
+}
+
+// Upload gallery images (supports bulk upload)
+export async function uploadGalleryImages(
+  files: Array<{ fileName: string; mimeType: string; buffer: Buffer }>,
+  folderId: string
+): Promise<GalleryImage[]> {
+  if (!folderId) {
+    throw new Error("Folder ID is required for gallery upload");
+  }
+
+  try {
+    const drive = await getGoogleDriveClient();
+
+    const uploadedImages = await Promise.all(
+      files.map(async (file) => {
+        const response = await drive.files.create({
+          requestBody: {
+            name: file.fileName,
+            parents: [folderId],
+          },
+          media: {
+            mimeType: file.mimeType,
+            body: Readable.from(file.buffer),
+          },
+          fields: "id, name, thumbnailLink, webViewLink, webContentLink, createdTime",
+        });
+
+        return {
+          id: response.data.id!,
+          name: response.data.name!,
+          thumbnailLink: response.data.thumbnailLink || undefined,
+          webViewLink: response.data.webViewLink || undefined,
+          webContentLink: response.data.webContentLink || undefined,
+          createdTime: response.data.createdTime || undefined,
+          folder: folderId,
+        };
+      })
+    );
+
+    return uploadedImages;
+  } catch (error) {
+    console.error("Error uploading gallery images:", error);
+    throw error;
+  }
+}
+
+// Get panorama folder contents with all images
+export async function getPanoramaImages(): Promise<{ folders: DriveFolder[]; allImages: GalleryImage[] }> {
+  try {
+    const drive = await getGoogleDriveClient();
+
+    // Get all images from the root panorama folder
+    const rootImagesResponse = await drive.files.list({
+      q: `'${PANORAMA_MAP_FOLDER_ID}' in parents and (mimeType contains 'image/') and trashed=false`,
+      fields: "files(id, name, thumbnailLink, webViewLink, webContentLink, description, createdTime)",
+      pageSize: 100,
+      orderBy: "name",
+    });
+
+    // Get subfolders
+    const foldersResponse = await drive.files.list({
+      q: `'${PANORAMA_MAP_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
+      fields: "files(id, name)",
+      pageSize: 100,
+      orderBy: "name",
+    });
+
+    const folders = foldersResponse.data.files || [];
+    const allImages: GalleryImage[] = [];
+
+    // Add root folder images
+    const rootImages = (rootImagesResponse.data.files || []).map((file) => ({
+      id: file.id!,
+      name: file.name!,
+      thumbnailLink: file.thumbnailLink || undefined,
+      webViewLink: file.webViewLink || undefined,
+      webContentLink: file.webContentLink || undefined,
+      description: file.description || undefined,
+      createdTime: file.createdTime || undefined,
+      folder: PANORAMA_MAP_FOLDER_ID,
+    }));
+    allImages.push(...rootImages);
+
+    // Fetch images from each subfolder
+    const folderContents: DriveFolder[] = await Promise.all(
+      folders.map(async (folder) => {
+        const imagesResponse = await drive.files.list({
+          q: `'${folder.id}' in parents and (mimeType contains 'image/') and trashed=false`,
+          fields: "files(id, name, thumbnailLink, webViewLink, webContentLink, description, createdTime)",
+          pageSize: 100,
+          orderBy: "name",
+        });
+
+        const folderImages = (imagesResponse.data.files || []).map((file) => ({
+          id: file.id!,
+          name: file.name!,
+          thumbnailLink: file.thumbnailLink || undefined,
+          webViewLink: file.webViewLink || undefined,
+          webContentLink: file.webContentLink || undefined,
+          description: file.description || undefined,
+          createdTime: file.createdTime || undefined,
+          folder: folder.id!,
+        }));
+        allImages.push(...folderImages);
+
+        // Get sub-subfolders
+        const subFoldersResponse = await drive.files.list({
+          q: `'${folder.id}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
+          fields: "files(id, name)",
+          pageSize: 50,
+        });
+
+        return {
+          id: folder.id!,
+          name: folder.name!,
+          files: folderImages,
+          subfolders: (subFoldersResponse.data.files || []).map((sf) => ({
+            id: sf.id!,
+            name: sf.name!,
+          })),
+        };
+      })
+    );
+
+    // Add root folder to the list
+    const result: DriveFolder[] = [];
+    if (rootImages.length > 0) {
+      result.push({
+        id: PANORAMA_MAP_FOLDER_ID,
+        name: "All Panoramas",
+        files: rootImages,
+      });
+    }
+    result.push(...folderContents);
+
+    return { folders: result, allImages };
+  } catch (error) {
+    console.error("Error fetching panorama images:", error);
+    throw error;
+  }
+}
+
+// Get image for preview/download
+export async function getImageContent(fileId: string): Promise<{ buffer: Buffer; mimeType: string; name: string }> {
+  try {
+    const drive = await getGoogleDriveClient();
+
+    // Get file metadata first
+    const metadata = await drive.files.get({
+      fileId,
+      fields: "name, mimeType",
+    });
+
+    // Download file content
+    const response = await drive.files.get(
+      { fileId, alt: "media" },
+      { responseType: "arraybuffer" }
+    );
+
+    return {
+      buffer: Buffer.from(response.data as ArrayBuffer),
+      mimeType: metadata.data.mimeType || "application/octet-stream",
+      name: metadata.data.name || "download",
+    };
+  } catch (error) {
+    console.error("Error getting image content:", error);
     throw error;
   }
 }

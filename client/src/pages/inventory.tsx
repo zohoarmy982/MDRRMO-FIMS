@@ -76,6 +76,8 @@ export default function Inventory() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [currentPage, setCurrentPage] = useState(0);
+  const itemsPerPage = 10;
   const { toast } = useToast();
 
   const {
@@ -192,6 +194,12 @@ export default function Inventory() {
     return matchesSearch && matchesCategory;
   });
 
+  const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
+  const paginatedItems = filteredItems.slice(
+    currentPage * itemsPerPage,
+    (currentPage + 1) * itemsPerPage
+  );
+
   const handleEdit = (item: InventoryItem, index: number) => {
     setSelectedItem(item);
     setSelectedIndex(index);
@@ -250,10 +258,22 @@ export default function Inventory() {
     window.print();
   };
 
+  const nextPage = () => {
+    if (currentPage < totalPages - 1) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const prevPage = () => {
+    if (currentPage > 0) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#D8EFF7" }}
+      style={{ background: "white" }}
     >
       <BackgroundPattern />
       <Header title="SUPPLY INVENTORY" showBack />
@@ -261,32 +281,30 @@ export default function Inventory() {
       <main className="flex-1 relative z-10 px-4 md:px-8 py-8">
         <div className="max-w-7xl mx-auto">
           <div
-            className="rounded-3xl p-6 md:p-8"
+            className="rounded-xl p-6 md:p-8"
             style={{
-              background: "linear-gradient(to bottom, #25007a, #930173)",
-              backdropFilter: "blur(25px)",
-              border: "3px ridge #fff700",
-              boxShadow: "0 12px 40px rgba(0, 0, 0, 0.3)",
+              background: "white",
+              border: "1px solid #e5e7eb",
+              boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
             }}
           >
             <div
-              className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b-2"
-              style={{ borderColor: "rgba(121, 101, 193, 0.4)" }}
+              className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b"
+              style={{ borderColor: "#e5e7eb" }}
             >
               <div className="flex items-center gap-4">
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center"
+                  className="w-12 h-12 rounded-lg flex items-center justify-center"
                   style={{
-                    background: "linear-gradient(to right, #667eea, #764ba2)",
+                    background: "rgba(18, 26, 115, 1)",
                   }}
                 >
                   <Package className="w-6 h-6 text-white" />
                 </div>
                 <h2
-                  className="text-2xl md:text-3xl font-extrabold"
+                  className="text-2xl md:text-3xl font-bold"
                   style={{
-                    color: "#E3D095",
-                    textShadow: "0 2px 4px rgba(0, 0, 0, 0.3)",
+                    color: "rgba(18, 26, 115, 1)",
                   }}
                   data-testid="text-inventory-title"
                 >
@@ -305,28 +323,28 @@ export default function Inventory() {
                 icon={Package}
                 value={stats.totalItems}
                 label="Total Items"
-                color="#007BFF"
+                color="rgba(18, 26, 115, 1)"
                 loading={isLoading}
               />
               <StatCard
                 icon={CheckCircle}
                 value={stats.inStock}
                 label="In Stock"
-                color="#28A745"
+                color="rgba(18, 26, 115, 1)"
                 loading={isLoading}
               />
               <StatCard
                 icon={AlertTriangle}
                 value={stats.lowStock}
                 label="Low Stock"
-                color="#FFC107"
+                color="rgba(18, 26, 115, 1)"
                 loading={isLoading}
               />
               <StatCard
                 icon={XCircle}
                 value={stats.outOfStock}
                 label="Out of Stock"
-                color="#DC3545"
+                color="rgba(18, 26, 115, 1)"
                 loading={isLoading}
               />
             </div>
@@ -338,9 +356,9 @@ export default function Inventory() {
                   onChange={(e) => setCategoryFilter(e.target.value)}
                   className="px-4 py-2 rounded-lg text-sm font-medium outline-none"
                   style={{
-                    background: "#031772",
-                    color: "#E3D095",
-                    border: "1px solid #e0e2ff",
+                    background: "white",
+                    color: "rgba(18, 26, 115, 1)",
+                    border: "1px solid #e5e7eb",
                   }}
                   data-testid="select-category"
                 >
@@ -356,7 +374,7 @@ export default function Inventory() {
               <div className="flex items-center gap-2 flex-wrap">
                 <Button
                   className="rounded-lg px-4 gap-2"
-                  style={{ background: "#00A38D", color: "white" }}
+                  style={{ background: "rgba(18, 26, 115, 1)", color: "white" }}
                   onClick={() => {
                     addForm.reset();
                     setAddModalOpen(true);
@@ -368,8 +386,8 @@ export default function Inventory() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="rounded-lg px-4 gap-2 border-[rgba(121,101,193,0.4)]"
-                  style={{ color: "#E3D095" }}
+                  className="rounded-lg px-4 gap-2 border-gray-300"
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                   onClick={exportToCSV}
                   data-testid="button-export"
                 >
@@ -378,8 +396,8 @@ export default function Inventory() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="rounded-lg px-4 gap-2 border-[rgba(121,101,193,0.4)]"
-                  style={{ color: "#E3D095" }}
+                  className="rounded-lg px-4 gap-2 border-gray-300"
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                   onClick={handlePrint}
                   data-testid="button-print"
                 >
@@ -389,8 +407,8 @@ export default function Inventory() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="rounded-lg border-[rgba(121,101,193,0.4)]"
-                  style={{ color: "#E3D095" }}
+                  className="rounded-lg border-gray-300"
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                   onClick={() => refetch()}
                   data-testid="button-refresh"
                 >
@@ -417,127 +435,155 @@ export default function Inventory() {
                 }}
               />
             ) : (
-              <div
-                className="rounded-xl overflow-hidden print:overflow-visible"
-                style={{ boxShadow: "0 8px 32px rgba(0, 0, 0, 0.2)" }}
-              >
-                <div className="overflow-x-auto print:overflow-visible">
-                  <table
-                    className="w-full"
-                    style={{ background: "rgba(255, 255, 255, 0.05)" }}
-                  >
-                    <thead>
-                      <tr
-                        style={{
-                          background:
-                            "linear-gradient(135deg, #7965C1, #483AA0)",
-                        }}
-                      >
-                        <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
-                          Item Name
-                        </th>
-                        <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white hidden md:table-cell">
-                          Category
-                        </th>
-                        <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white hidden lg:table-cell">
-                          Location
-                        </th>
-                        <th className="text-center px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
-                          Stock
-                        </th>
-                        <th className="text-center px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
-                          Status
-                        </th>
-                        <th className="text-center px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white print:hidden">
-                          Actions
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filteredItems.map((item, idx) => (
+              <>
+                <div
+                  className="rounded-lg overflow-hidden"
+                  style={{ border: "1px solid #e5e7eb" }}
+                >
+                  <div className="overflow-x-auto">
+                    <table
+                      className="w-full"
+                      style={{ background: "white" }}
+                    >
+                      <thead>
                         <tr
-                          key={item.id}
-                          className="transition-all duration-200 hover:scale-[1.01]"
                           style={{
-                            background:
-                              idx % 2 === 0
-                                ? "transparent"
-                                : "rgba(255, 255, 255, 0.03)",
-                            borderBottom: "1px solid rgba(121, 101, 193, 0.2)",
+                            background: "rgba(18, 26, 115, 1)",
                           }}
-                          data-testid={`row-item-${item.id}`}
                         >
-                          <td className="px-4 py-3">
-                            <div>
-                              <p
-                                className="font-semibold"
-                                style={{ color: "#E3D095" }}
-                              >
-                                {item.itemName}
-                              </p>
-                              <p
-                                className="text-xs"
-                                style={{ color: "rgba(227, 208, 149, 0.6)" }}
-                              >
-                                {item.itemDescription}
-                              </p>
-                            </div>
-                          </td>
-                          <td
-                            className="px-4 py-3 hidden md:table-cell"
-                            style={{ color: "#E3D095" }}
-                          >
-                            {item.itemCategory}
-                          </td>
-                          <td
-                            className="px-4 py-3 hidden lg:table-cell"
-                            style={{ color: "#E3D095" }}
-                          >
-                            {item.itemLocation}
-                          </td>
-                          <td
-                            className="px-4 py-3 text-center"
-                            style={{ color: "#E3D095" }}
-                          >
-                            <span className="font-bold">
-                              {item.currentStock}
-                            </span>
-                            <span
-                              className="text-xs ml-1"
-                              style={{ color: "rgba(227, 208, 149, 0.6)" }}
-                            >
-                              {item.itemUnit}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <StatusPill status={item.itemStatus} />
-                          </td>
-                          <td className="px-4 py-3 print:hidden">
-                            <div className="flex items-center justify-center gap-2">
-                              <button
-                                className="p-2 rounded-lg transition-colors hover:bg-white/10"
-                                style={{ color: "#E3D095" }}
-                                onClick={() => handleEdit(item, idx)}
-                                data-testid={`button-edit-${item.id}`}
-                              >
-                                <Edit2 className="w-4 h-4" />
-                              </button>
-                              <button
-                                className="p-2 rounded-lg transition-colors hover:bg-white/10"
-                                style={{ color: "#DC3545" }}
-                                onClick={() => handleDelete(item, idx)}
-                                data-testid={`button-delete-${item.id}`}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                          </td>
+                          <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
+                            Item Name
+                          </th>
+                          <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white hidden md:table-cell">
+                            Category
+                          </th>
+                          <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white hidden lg:table-cell">
+                            Location
+                          </th>
+                          <th className="text-center px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
+                            Stock
+                          </th>
+                          <th className="text-center px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
+                            Status
+                          </th>
+                          <th className="text-center px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white print:hidden">
+                            Actions
+                          </th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {paginatedItems.map((item, idx) => (
+                          <tr
+                            key={item.id}
+                            className="transition-all duration-200 hover:bg-gray-50"
+                            style={{
+                              background:
+                                idx % 2 === 0
+                                  ? "white"
+                                  : "#f9fafb",
+                              borderBottom: "1px solid #e5e7eb",
+                            }}
+                            data-testid={`row-item-${item.id}`}
+                          >
+                            <td className="px-4 py-3">
+                              <div>
+                                <p
+                                  className="font-semibold"
+                                  style={{ color: "rgba(18, 26, 115, 1)" }}
+                                >
+                                  {item.itemName}
+                                </p>
+                                <p
+                                  className="text-xs text-gray-600"
+                                >
+                                  {item.itemDescription}
+                                </p>
+                              </div>
+                            </td>
+                            <td
+                              className="px-4 py-3 hidden md:table-cell"
+                              style={{ color: "rgba(18, 26, 115, 1)" }}
+                            >
+                              {item.itemCategory}
+                            </td>
+                            <td
+                              className="px-4 py-3 hidden lg:table-cell"
+                              style={{ color: "rgba(18, 26, 115, 1)" }}
+                            >
+                              {item.itemLocation}
+                            </td>
+                            <td
+                              className="px-4 py-3 text-center"
+                              style={{ color: "rgba(18, 26, 115, 1)" }}
+                            >
+                              <span className="font-bold">
+                                {item.currentStock}
+                              </span>
+                              <span
+                                className="text-xs ml-1 text-gray-600"
+                              >
+                                {item.itemUnit}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3 text-center">
+                              <StatusPill status={item.itemStatus} />
+                            </td>
+                            <td className="px-4 py-3 print:hidden">
+                              <div className="flex items-center justify-center gap-2">
+                                <button
+                                  className="p-2 rounded-lg transition-colors hover:bg-gray-100"
+                                  style={{ color: "rgba(18, 26, 115, 1)" }}
+                                  onClick={() => handleEdit(item, idx)}
+                                  data-testid={`button-edit-${item.id}`}
+                                >
+                                  <Edit2 className="w-4 h-4" />
+                                </button>
+                                <button
+                                  className="p-2 rounded-lg transition-colors hover:bg-gray-100"
+                                  style={{ color: "rgba(255, 230, 0, 1)" }}
+                                  onClick={() => handleDelete(item, idx)}
+                                  data-testid={`button-delete-${item.id}`}
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
+
+                <div className="flex items-center justify-between mt-4">
+                  <div className="text-sm text-gray-600">
+                    Showing {currentPage * itemsPerPage + 1} to {Math.min((currentPage + 1) * itemsPerPage, filteredItems.length)} of {filteredItems.length} items
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={prevPage}
+                      disabled={currentPage === 0}
+                      style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}
+                    >
+                      Previous
+                    </Button>
+                    <span className="text-sm text-gray-600">
+                      Page {currentPage + 1} of {totalPages}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={nextPage}
+                      disabled={currentPage === totalPages - 1}
+                      style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}
+                    >
+                      Next
+                    </Button>
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -549,13 +595,13 @@ export default function Inventory() {
         <DialogContent
           className="max-w-md"
           style={{
-            background: "#1A1E32",
-            border: "1px solid rgba(121, 101, 193, 0.4)",
+            background: "white",
+            border: "1px solid #e5e7eb",
           }}
         >
           <DialogHeader>
-            <DialogTitle style={{ color: "#E3D095" }}>Add New Item</DialogTitle>
-            <DialogDescription style={{ color: "rgba(227, 208, 149, 0.6)" }}>
+            <DialogTitle style={{ color: "rgba(18, 26, 115, 1)" }}>Add New Item</DialogTitle>
+            <DialogDescription style={{ color: "rgba(18, 26, 115, 0.7)" }}>
               Fill in the details to add a new inventory item.
             </DialogDescription>
           </DialogHeader>
@@ -571,14 +617,14 @@ export default function Inventory() {
                 name="itemName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                       Item Name
                     </FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         data-testid="input-item-name"
-                        className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                        className="bg-white border-gray-300 text-gray-900"
                       />
                     </FormControl>
                     <FormMessage />
@@ -590,14 +636,14 @@ export default function Inventory() {
                 name="itemDescription"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                       Description
                     </FormLabel>
                     <FormControl>
                       <Textarea
                         {...field}
                         data-testid="input-item-description"
-                        className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                        className="bg-white border-gray-300 text-gray-900"
                       />
                     </FormControl>
                     <FormMessage />
@@ -610,14 +656,14 @@ export default function Inventory() {
                   name="itemCategory"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                         Category
                       </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           data-testid="input-item-category"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -629,14 +675,14 @@ export default function Inventory() {
                   name="itemLocation"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                         Location
                       </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           data-testid="input-item-location"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -650,7 +696,7 @@ export default function Inventory() {
                   name="currentStock"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Stock</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Stock</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -659,7 +705,7 @@ export default function Inventory() {
                             field.onChange(parseInt(e.target.value) || 0)
                           }
                           data-testid="input-item-stock"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -671,13 +717,13 @@ export default function Inventory() {
                   name="itemUnit"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Unit</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Unit</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           placeholder="pcs, kg, etc."
                           data-testid="input-item-unit"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -690,7 +736,7 @@ export default function Inventory() {
                 name="itemStatus"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>Status</FormLabel>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Status</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
@@ -698,7 +744,7 @@ export default function Inventory() {
                       <FormControl>
                         <SelectTrigger
                           data-testid="select-item-status"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         >
                           <SelectValue placeholder="Select status" />
                         </SelectTrigger>
@@ -720,13 +766,14 @@ export default function Inventory() {
                   type="button"
                   variant="outline"
                   onClick={() => setAddModalOpen(false)}
+                  style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={addMutation.isPending}
-                  style={{ background: "#00A38D" }}
+                  style={{ background: "rgba(18, 26, 115, 1)" }}
                   data-testid="button-submit-add"
                 >
                   {addMutation.isPending ? "Adding..." : "Add Item"}
@@ -741,13 +788,13 @@ export default function Inventory() {
         <DialogContent
           className="max-w-md"
           style={{
-            background: "#1A1E32",
-            border: "1px solid rgba(121, 101, 193, 0.4)",
+            background: "white",
+            border: "1px solid #e5e7eb",
           }}
         >
           <DialogHeader>
-            <DialogTitle style={{ color: "#E3D095" }}>Edit Item</DialogTitle>
-            <DialogDescription style={{ color: "rgba(227, 208, 149, 0.6)" }}>
+            <DialogTitle style={{ color: "rgba(18, 26, 115, 1)" }}>Edit Item</DialogTitle>
+            <DialogDescription style={{ color: "rgba(18, 26, 115, 0.7)" }}>
               Update the details of this inventory item.
             </DialogDescription>
           </DialogHeader>
@@ -765,14 +812,14 @@ export default function Inventory() {
                 name="itemName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                       Item Name
                     </FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         data-testid="input-edit-item-name"
-                        className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                        className="bg-white border-gray-300 text-gray-900"
                       />
                     </FormControl>
                     <FormMessage />
@@ -784,14 +831,14 @@ export default function Inventory() {
                 name="itemDescription"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                       Description
                     </FormLabel>
                     <FormControl>
                       <Textarea
                         {...field}
                         data-testid="input-edit-item-description"
-                        className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                        className="bg-white border-gray-300 text-gray-900"
                       />
                     </FormControl>
                     <FormMessage />
@@ -804,14 +851,14 @@ export default function Inventory() {
                   name="itemCategory"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                         Category
                       </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           data-testid="input-edit-item-category"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -823,14 +870,14 @@ export default function Inventory() {
                   name="itemLocation"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>
                         Location
                       </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           data-testid="input-edit-item-location"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -844,7 +891,7 @@ export default function Inventory() {
                   name="currentStock"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Stock</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Stock</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -853,7 +900,7 @@ export default function Inventory() {
                             field.onChange(parseInt(e.target.value) || 0)
                           }
                           data-testid="input-edit-item-stock"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -865,12 +912,12 @@ export default function Inventory() {
                   name="itemUnit"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Unit</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Unit</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           data-testid="input-edit-item-unit"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -883,12 +930,12 @@ export default function Inventory() {
                 name="itemStatus"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>Status</FormLabel>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Status</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger
                           data-testid="select-edit-item-status"
-                          className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white"
+                          className="bg-white border-gray-300 text-gray-900"
                         >
                           <SelectValue placeholder="Select status" />
                         </SelectTrigger>
@@ -910,13 +957,14 @@ export default function Inventory() {
                   type="button"
                   variant="outline"
                   onClick={() => setEditModalOpen(false)}
+                  style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={updateMutation.isPending}
-                  style={{ background: "#00A38D" }}
+                  style={{ background: "rgba(18, 26, 115, 1)" }}
                   data-testid="button-submit-edit"
                 >
                   {updateMutation.isPending ? "Updating..." : "Update Item"}
@@ -930,30 +978,30 @@ export default function Inventory() {
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent
           style={{
-            background: "#1A1E32",
-            border: "1px solid rgba(121, 101, 193, 0.4)",
+            background: "white",
+            border: "1px solid #e5e7eb",
           }}
         >
           <AlertDialogHeader>
-            <AlertDialogTitle style={{ color: "#E3D095" }}>
+            <AlertDialogTitle style={{ color: "rgba(18, 26, 115, 1)" }}>
               Delete Item
             </AlertDialogTitle>
             <AlertDialogDescription
-              style={{ color: "rgba(227, 208, 149, 0.6)" }}
+              style={{ color: "rgba(18, 26, 115, 0.7)" }}
             >
               Are you sure you want to delete "{selectedItem?.itemName}"? This
               action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (selectedIndex !== null) {
                   deleteMutation.mutate(selectedIndex);
                 }
               }}
-              style={{ background: "#DC3545" }}
+              style={{ background: "#ef4444" }}
               data-testid="button-confirm-delete"
             >
               {deleteMutation.isPending ? "Deleting..." : "Delete"}

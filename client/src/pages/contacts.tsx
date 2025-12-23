@@ -183,32 +183,31 @@ export default function Contacts() {
   const handlePrint = () => window.print();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "linear-gradient(135deg, #70ffbc, #03966a)" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "white" }}>
       <BackgroundPattern />
       <Header title="CONTACT DIRECTORY" showBack />
 
       <main className="flex-1 relative z-10 px-4 md:px-8 py-8">
         <div className="max-w-7xl mx-auto">
           <div 
-            className="rounded-3xl p-6 md:p-8"
+            className="rounded-2xl p-6 md:p-8"
             style={{
-              background: "linear-gradient(to bottom, #003d21, #025f43)",
-              backdropFilter: "blur(25px)",
-              border: "1px solid rgba(121, 101, 193, 0.4)",
-              boxShadow: "0 12px 40px rgba(0, 0, 0, 0.3)"
+              background: "white",
+              border: "1px solid #e5e7eb",
+              boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
             }}
           >
-            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b-2" style={{ borderColor: "rgba(121, 101, 193, 0.4)" }}>
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b" style={{ borderColor: "#e5e7eb" }}>
               <div className="flex items-center gap-4">
                 <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center"
-                  style={{ background: "rgba(32, 143, 26, 1)" }}
+                  className="w-12 h-12 rounded-lg flex items-center justify-center"
+                  style={{ background: "rgba(18, 26, 115, 1)" }}
                 >
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <h2 
-                  className="text-2xl md:text-3xl font-extrabold"
-                  style={{ color: "#E3D095", textShadow: "0 2px 4px rgba(0, 0, 0, 0.3)" }}
+                  className="text-2xl md:text-3xl font-bold"
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                   data-testid="text-contacts-title"
                 >
                   Contact Directory
@@ -222,10 +221,10 @@ export default function Contacts() {
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-              <StatCard icon={Users} value={stats.totalContacts} label="Total Contacts" color="#6F42C1" loading={isLoading} />
-              <StatCard icon={Building2} value={stats.agencies} label="Agencies" color="#007BFF" loading={isLoading} />
-              <StatCard icon={Phone} value={stats.phoneNumbers} label="Phone Numbers" color="#28A745" loading={isLoading} />
-              <StatCard icon={Mail} value={stats.emailAddresses} label="Email Addresses" color="#E69500" loading={isLoading} />
+              <StatCard icon={Users} value={stats.totalContacts} label="Total Contacts" color="rgba(18, 26, 115, 1)" loading={isLoading} />
+              <StatCard icon={Building2} value={stats.agencies} label="Agencies" color="rgba(18, 26, 115, 1)" loading={isLoading} />
+              <StatCard icon={Phone} value={stats.phoneNumbers} label="Phone Numbers" color="rgba(18, 26, 115, 1)" loading={isLoading} />
+              <StatCard icon={Mail} value={stats.emailAddresses} label="Email Addresses" color="rgba(18, 26, 115, 1)" loading={isLoading} />
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
@@ -234,9 +233,9 @@ export default function Contacts() {
                 onChange={(e) => setAgencyFilter(e.target.value)}
                 className="px-4 py-2 rounded-lg text-sm font-medium outline-none"
                 style={{
-                  background: "rgba(0, 42, 1, 1)",
-                  color: "#E3D095",
-                  border: "1px solid rgba(121, 101, 193, 0.4)"
+                  background: "white",
+                  color: "rgba(18, 26, 115, 1)",
+                  border: "1px solid #e5e7eb"
                 }}
                 data-testid="select-agency"
               >
@@ -249,7 +248,7 @@ export default function Contacts() {
               <div className="flex items-center gap-2 flex-wrap">
                 <Button
                   className="rounded-lg px-4 gap-2"
-                  style={{ background: "linear-gradient(to bottom, #001f10, #002e20)", color: "white" }}
+                  style={{ background: "rgba(18, 26, 115, 1)", color: "white" }}
                   onClick={() => { addForm.reset(); setAddModalOpen(true); }}
                   data-testid="button-add-contact"
                 >
@@ -258,8 +257,8 @@ export default function Contacts() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="rounded-lg px-4 gap-2 border-[rgba(121,101,193,0.4)]"
-                  style={{ color: "#E3D095" }}
+                  className="rounded-lg px-4 gap-2 border-gray-300"
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                   onClick={exportToCSV}
                   data-testid="button-export"
                 >
@@ -268,8 +267,8 @@ export default function Contacts() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="rounded-lg px-4 gap-2 border-[rgba(121,101,193,0.4)]"
-                  style={{ color: "#E3D095" }}
+                  className="rounded-lg px-4 gap-2 border-gray-300"
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                   onClick={handlePrint}
                   data-testid="button-print"
                 >
@@ -279,8 +278,8 @@ export default function Contacts() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="rounded-lg border-[rgba(121,101,193,0.4)]"
-                  style={{ color: "#E3D095" }}
+                  className="rounded-lg border-gray-300"
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                   onClick={() => refetch()}
                   data-testid="button-refresh"
                 >
@@ -301,13 +300,13 @@ export default function Contacts() {
               />
             ) : (
               <div 
-                className="rounded-xl overflow-hidden print:overflow-visible"
-                style={{ boxShadow: "0 8px 32px rgba(0, 0, 0, 0.2)" }}
+                className="rounded-lg overflow-hidden print:overflow-visible"
+                style={{ boxShadow: "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)" }}
               >
                 <div className="overflow-x-auto print:overflow-visible">
-                  <table className="w-full" style={{ background: "rgba(255, 255, 255, 0.05)" }}>
+                  <table className="w-full" style={{ background: "white" }}>
                     <thead>
-                      <tr style={{ background: "linear-gradient(to bottom, #001f10, #002e20)" }}>
+                      <tr style={{ background: "rgba(18, 26, 115, 1)" }}>
                         <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">Name</th>
                         <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white hidden md:table-cell">Agency</th>
                         <th className="text-left px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white hidden lg:table-cell">Designation</th>
@@ -320,10 +319,10 @@ export default function Contacts() {
                       {filteredContacts.map((contact, idx) => (
                         <tr 
                           key={contact.id}
-                          className="transition-all duration-200 hover:scale-[1.01]"
+                          className="transition-all duration-200"
                           style={{ 
-                            background: idx % 2 === 0 ? "transparent" : "rgba(255, 255, 255, 0.03)",
-                            borderBottom: "1px solid rgba(121, 101, 193, 0.2)"
+                            background: idx % 2 === 0 ? "white" : "#f9fafb",
+                            borderBottom: "1px solid #e5e7eb"
                           }}
                           data-testid={`row-contact-${contact.id}`}
                         >
@@ -331,22 +330,22 @@ export default function Contacts() {
                             <div className="flex items-center gap-3">
                               <div 
                                 className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
-                                style={{ background: "linear-gradient(to bottom, #001f10, #002e20)", color: "white" }}
+                                style={{ background: "rgba(18, 26, 115, 1)", color: "white" }}
                               >
                                 {contact.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                               </div>
-                              <span className="font-semibold" style={{ color: "#E3D095" }}>{contact.name}</span>
+                              <span className="font-semibold" style={{ color: "rgba(18, 26, 115, 1)" }}>{contact.name}</span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 hidden md:table-cell" style={{ color: "#E3D095" }}>{contact.agency}</td>
-                          <td className="px-4 py-3 hidden lg:table-cell" style={{ color: "#E3D095" }}>{contact.designation}</td>
+                          <td className="px-4 py-3 hidden md:table-cell" style={{ color: "rgba(18, 26, 115, 1)" }}>{contact.agency}</td>
+                          <td className="px-4 py-3 hidden lg:table-cell" style={{ color: "rgba(18, 26, 115, 1)" }}>{contact.designation}</td>
                           <td className="px-4 py-3">
                             <a 
                               href={`tel:${contact.phoneNumber}`}
                               className="flex items-center gap-2 hover:underline"
-                              style={{ color: "#E3D095" }}
+                              style={{ color: "rgba(18, 26, 115, 1)" }}
                             >
-                              <Phone className="w-4 h-4" style={{ color: "#4dff58" }} />
+                              <Phone className="w-4 h-4" style={{ color: "rgba(18, 26, 115, 1)" }} />
                               {contact.phoneNumber}
                             </a>
                           </td>
@@ -354,25 +353,25 @@ export default function Contacts() {
                             <a 
                               href={`mailto:${contact.email}`}
                               className="flex items-center gap-2 hover:underline"
-                              style={{ color: "#E3D095" }}
+                              style={{ color: "rgba(18, 26, 115, 1)" }}
                             >
-                              <Mail className="w-4 h-4" style={{ color: "#4dff58" }} />
+                              <Mail className="w-4 h-4" style={{ color: "rgba(18, 26, 115, 1)" }} />
                               {contact.email}
                             </a>
                           </td>
                           <td className="px-4 py-3 print:hidden">
                             <div className="flex items-center justify-center gap-2">
                               <button 
-                                className="p-2 rounded-lg transition-colors hover:bg-white/10"
-                                style={{ color: "#002e20" }}
+                                className="p-2 rounded-lg transition-colors hover:bg-gray-100"
+                                style={{ color: "rgba(18, 26, 115, 1)" }}
                                 onClick={() => handleEdit(contact, idx)}
                                 data-testid={`button-edit-${contact.id}`}
                               >
                                 <Edit2 className="w-4 h-4" />
                               </button>
                               <button 
-                                className="p-2 rounded-lg transition-colors hover:bg-white/10"
-                                style={{ color: "#002e20" }}
+                                className="p-2 rounded-lg transition-colors hover:bg-gray-100"
+                                style={{ color: "rgba(18, 26, 115, 1)" }}
                                 onClick={() => handleDelete(contact, idx)}
                                 data-testid={`button-delete-${contact.id}`}
                               >
@@ -394,10 +393,10 @@ export default function Contacts() {
       <Footer />
 
       <Dialog open={addModalOpen} onOpenChange={setAddModalOpen}>
-        <DialogContent className="max-w-md" style={{ background: "linear-gradient(to bottom, #001f10, #002e20)", border: "1px solid rgba(121, 101, 193, 0.4)" }}>
+        <DialogContent className="max-w-md" style={{ background: "white", border: "1px solid #e5e7eb" }}>
           <DialogHeader>
-            <DialogTitle style={{ color: "#E3D095" }}>Add New Contact</DialogTitle>
-            <DialogDescription style={{ color: "rgba(227, 208, 149, 0.6)" }}>
+            <DialogTitle style={{ color: "rgba(18, 26, 115, 1)" }}>Add New Contact</DialogTitle>
+            <DialogDescription style={{ color: "rgba(18, 26, 115, 0.7)" }}>
               Fill in the details to add a new contact.
             </DialogDescription>
           </DialogHeader>
@@ -408,9 +407,9 @@ export default function Contacts() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>Full Name</FormLabel>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Full Name</FormLabel>
                     <FormControl>
-                      <Input {...field} data-testid="input-contact-name" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                      <Input {...field} data-testid="input-contact-name" className="bg-white border-gray-300 text-gray-900" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -422,9 +421,9 @@ export default function Contacts() {
                   name="agency"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Agency</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Agency</FormLabel>
                       <FormControl>
-                        <Input {...field} data-testid="input-contact-agency" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input {...field} data-testid="input-contact-agency" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -435,9 +434,9 @@ export default function Contacts() {
                   name="designation"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Designation</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Designation</FormLabel>
                       <FormControl>
-                        <Input {...field} data-testid="input-contact-designation" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input {...field} data-testid="input-contact-designation" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -450,9 +449,9 @@ export default function Contacts() {
                   name="phoneNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Phone</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Phone</FormLabel>
                       <FormControl>
-                        <Input {...field} data-testid="input-contact-phone" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input {...field} data-testid="input-contact-phone" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -463,9 +462,9 @@ export default function Contacts() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Email</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Email</FormLabel>
                       <FormControl>
-                        <Input type="email" {...field} data-testid="input-contact-email" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input type="email" {...field} data-testid="input-contact-email" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -477,17 +476,17 @@ export default function Contacts() {
                 name="address"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>Address (Optional)</FormLabel>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Address (Optional)</FormLabel>
                     <FormControl>
-                      <Textarea {...field} data-testid="input-contact-address" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                      <Textarea {...field} data-testid="input-contact-address" className="bg-white border-gray-300 text-gray-900" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setAddModalOpen(false)}>Cancel</Button>
-                <Button type="submit" disabled={addMutation.isPending} style={{ background: "#6F42C1" }} data-testid="button-submit-add">
+                <Button type="button" variant="outline" onClick={() => setAddModalOpen(false)} style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}>Cancel</Button>
+                <Button type="submit" disabled={addMutation.isPending} style={{ background: "rgba(18, 26, 115, 1)" }} data-testid="button-submit-add">
                   {addMutation.isPending ? "Adding..." : "Add Contact"}
                 </Button>
               </DialogFooter>
@@ -497,10 +496,10 @@ export default function Contacts() {
       </Dialog>
 
       <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
-        <DialogContent className="max-w-md" style={{ background: "linear-gradient(to bottom, #001f10, #002e20)", border: "1px solid rgba(121, 101, 193, 0.4)" }}>
+        <DialogContent className="max-w-md" style={{ background: "white", border: "1px solid #e5e7eb" }}>
           <DialogHeader>
-            <DialogTitle style={{ color: "#E3D095" }}>Edit Contact</DialogTitle>
-            <DialogDescription style={{ color: "rgba(227, 208, 149, 0.6)" }}>
+            <DialogTitle style={{ color: "rgba(18, 26, 115, 1)" }}>Edit Contact</DialogTitle>
+            <DialogDescription style={{ color: "rgba(18, 26, 115, 0.7)" }}>
               Update the contact details.
             </DialogDescription>
           </DialogHeader>
@@ -516,9 +515,9 @@ export default function Contacts() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>Full Name</FormLabel>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Full Name</FormLabel>
                     <FormControl>
-                      <Input {...field} data-testid="input-edit-contact-name" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                      <Input {...field} data-testid="input-edit-contact-name" className="bg-white border-gray-300 text-gray-900" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -530,9 +529,9 @@ export default function Contacts() {
                   name="agency"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Agency</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Agency</FormLabel>
                       <FormControl>
-                        <Input {...field} data-testid="input-edit-contact-agency" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input {...field} data-testid="input-edit-contact-agency" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -543,9 +542,9 @@ export default function Contacts() {
                   name="designation"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Designation</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Designation</FormLabel>
                       <FormControl>
-                        <Input {...field} data-testid="input-edit-contact-designation" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input {...field} data-testid="input-edit-contact-designation" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -558,9 +557,9 @@ export default function Contacts() {
                   name="phoneNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Phone</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Phone</FormLabel>
                       <FormControl>
-                        <Input {...field} data-testid="input-edit-contact-phone" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input {...field} data-testid="input-edit-contact-phone" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -571,9 +570,9 @@ export default function Contacts() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel style={{ color: "#E3D095" }}>Email</FormLabel>
+                      <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Email</FormLabel>
                       <FormControl>
-                        <Input type="email" {...field} data-testid="input-edit-contact-email" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                        <Input type="email" {...field} data-testid="input-edit-contact-email" className="bg-white border-gray-300 text-gray-900" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -585,17 +584,17 @@ export default function Contacts() {
                 name="address"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel style={{ color: "#E3D095" }}>Address (Optional)</FormLabel>
+                    <FormLabel style={{ color: "rgba(18, 26, 115, 1)" }}>Address (Optional)</FormLabel>
                     <FormControl>
-                      <Textarea {...field} data-testid="input-edit-contact-address" className="bg-white/10 border-[rgba(121,101,193,0.4)] text-white" />
+                      <Textarea {...field} data-testid="input-edit-contact-address" className="bg-white border-gray-300 text-gray-900" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setEditModalOpen(false)}>Cancel</Button>
-                <Button type="submit" disabled={updateMutation.isPending} style={{ background: "#6F42C1" }} data-testid="button-submit-edit">
+                <Button type="button" variant="outline" onClick={() => setEditModalOpen(false)} style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}>Cancel</Button>
+                <Button type="submit" disabled={updateMutation.isPending} style={{ background: "rgba(18, 26, 115, 1)" }} data-testid="button-submit-edit">
                   {updateMutation.isPending ? "Updating..." : "Update Contact"}
                 </Button>
               </DialogFooter>
@@ -605,18 +604,18 @@ export default function Contacts() {
       </Dialog>
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent style={{ background: "linear-gradient(to bottom, #001f10, #002e20)", border: "1px solid rgba(121, 101, 193, 0.4)" }}>
+        <AlertDialogContent style={{ background: "white", border: "1px solid #e5e7eb" }}>
           <AlertDialogHeader>
-            <AlertDialogTitle style={{ color: "#E3D095" }}>Delete Contact</AlertDialogTitle>
-            <AlertDialogDescription style={{ color: "rgba(227, 208, 149, 0.6)" }}>
+            <AlertDialogTitle style={{ color: "rgba(18, 26, 115, 1)" }}>Delete Contact</AlertDialogTitle>
+            <AlertDialogDescription style={{ color: "rgba(18, 26, 115, 0.7)" }}>
               Are you sure you want to delete "{selectedContact?.name}"? This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel style={{ color: "rgba(18, 26, 115, 1)", borderColor: "#e5e7eb" }}>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => { if (selectedIndex !== null) deleteMutation.mutate(selectedIndex); }}
-              style={{ background: "#DC3545" }}
+              style={{ background: "#ef4444" }}
               data-testid="button-confirm-delete"
             >
               {deleteMutation.isPending ? "Deleting..." : "Delete"}

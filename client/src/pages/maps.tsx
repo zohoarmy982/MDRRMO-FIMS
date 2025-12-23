@@ -474,7 +474,7 @@ export default function Maps() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "linear-gradient(180deg, #0E2148 0%, #1A1E32 100%)" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "white" }}>
       <BackgroundPattern />
       <Header />
 
@@ -482,20 +482,20 @@ export default function Maps() {
         {/* Sidebar */}
         <div
           className={`${sidebarOpen ? "w-80" : "w-0"} transition-all duration-300 flex-shrink-0 z-10 overflow-hidden`}
-          style={{ background: "rgba(14, 33, 72, 0.95)", borderRight: sidebarOpen ? "1px solid rgba(121, 101, 193, 0.3)" : "none" }}
+          style={{ background: "white", borderRight: sidebarOpen ? "1px solid #e5e7eb" : "none" }}
         >
           <div className="h-full flex flex-col p-4 w-80">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #00A38D, #00A38DCC)" }}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: "rgba(18, 26, 115, 1)" }}>
                   <Layers className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h2 className="font-bold" style={{ color: "#E3D095" }}>Map Layers</h2>
-                  <p className="text-xs" style={{ color: "rgba(227, 208, 149, 0.6)" }}>Select a layer to view</p>
+                  <h2 className="font-bold" style={{ color: "rgba(18, 26, 115, 1)" }}>Map Layers</h2>
+                  <p className="text-xs" style={{ color: "rgba(18, 26, 115, 0.7)" }}>Select a layer to view</p>
                 </div>
               </div>
-              <button onClick={() => setSidebarOpen(false)} className="p-2 rounded-lg hover-elevate" style={{ color: "#E3D095" }} data-testid="button-close-sidebar">
+              <button onClick={() => setSidebarOpen(false)} className="p-2 rounded-lg hover:bg-gray-100" style={{ color: "rgba(18, 26, 115, 1)" }} data-testid="button-close-sidebar">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -510,18 +510,16 @@ export default function Maps() {
                   <div key={layer.id}>
                     <button
                       onClick={() => toggleLayer(layer.id)}
-                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover-elevate ${isActive ? "" : ""}`}
+                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all hover:bg-gray-100 ${isActive ? "bg-[rgba(18,26,115,0.1)]" : ""}`}
                       style={{
-                        background: isActive ? "rgba(0, 163, 141, 0.2)" : "rgba(255, 255, 255, 0.05)",
-                        border: isActive ? "1px solid rgba(0, 163, 141, 0.4)" : "1px solid transparent",
-                        color: "#E3D095",
+                        color: "rgba(18, 26, 115, 1)",
                       }}
                       data-testid={`layer-${layer.id}`}
                     >
-                      <Icon className="w-5 h-5" style={{ color: isActive ? "#00A38D" : "rgba(227, 208, 149, 0.6)" }} />
+                      <Icon className="w-5 h-5" style={{ color: isActive ? "rgba(18, 26, 115, 1)" : "rgba(18, 26, 115, 0.7)" }} />
                       <span className="flex-1 text-left font-medium">{layer.name}</span>
                       {hasFolders && isActive && layer.type !== "interactive" && layer.type !== "google-open" && (
-                        <ChevronDown className="w-4 h-4" style={{ color: "rgba(227, 208, 149, 0.6)" }} />
+                        <ChevronDown className="w-4 h-4" style={{ color: "rgba(18, 26, 115, 0.7)" }} />
                       )}
                     </button>
 
@@ -532,12 +530,12 @@ export default function Maps() {
                           <div key={folder.id}>
                             <button
                               onClick={() => toggleFolder(folder.id, folder.subfolders && folder.subfolders.length > 0)}
-                              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover-elevate"
-                              style={{ color: "rgba(227, 208, 149, 0.8)", background: expandedFolders.has(folder.id) ? "rgba(247, 75, 138, 0.1)" : "transparent" }}
+                              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover:bg-gray-100"
+                              style={{ color: "rgba(18, 26, 115, 0.9)", background: expandedFolders.has(folder.id) ? "rgba(255, 230, 0, 0.1)" : "transparent" }}
                               data-testid={`folder-${folder.id}`}
                             >
                               {expandedFolders.has(folder.id) ? <ChevronDown className="w-4 h-4 flex-shrink-0" /> : <ChevronRight className="w-4 h-4 flex-shrink-0" />}
-                              <FolderOpen className="w-4 h-4 flex-shrink-0" style={{ color: "#F74B8A" }} />
+                              <FolderOpen className="w-4 h-4 flex-shrink-0" style={{ color: "rgba(18, 26, 115, 1)" }} />
                               <span className="truncate">{folder.name}</span>
                             </button>
 
@@ -549,8 +547,8 @@ export default function Maps() {
                                     <button
                                       key={file.id}
                                       onClick={() => setSelectedFile(file)}
-                                      className="w-full flex items-center gap-2 px-2 py-1 rounded text-xs hover-elevate text-left"
-                                      style={{ color: "rgba(227, 208, 149, 0.6)", background: selectedFile?.id === file.id ? "rgba(247, 75, 138, 0.2)" : "transparent" }}
+                                      className="w-full flex items-center gap-2 px-2 py-1 rounded text-xs hover:bg-gray-100 text-left"
+                                      style={{ color: "rgba(18, 26, 115, 0.7)", background: selectedFile?.id === file.id ? "rgba(255, 230, 0, 0.2)" : "transparent" }}
                                     >
                                       <FileIcon className="w-3 h-3 flex-shrink-0" />
                                       <span className="truncate">{file.name}</span>
@@ -562,8 +560,8 @@ export default function Maps() {
                                   <div key={subfolder.id}>
                                     <button
                                       onClick={() => toggleFolder(subfolder.id, true)}
-                                      className="w-full flex items-center gap-2 px-2 py-1 rounded text-xs hover-elevate text-left"
-                                      style={{ color: "rgba(227, 208, 149, 0.7)", background: expandedFolders.has(subfolder.id) ? "rgba(121, 101, 193, 0.1)" : "transparent" }}
+                                      className="w-full flex items-center gap-2 px-2 py-1 rounded text-xs hover:bg-gray-100 text-left"
+                                      style={{ color: "rgba(18, 26, 115, 0.8)", background: expandedFolders.has(subfolder.id) ? "rgba(18, 26, 115, 0.05)" : "transparent" }}
                                     >
                                       {loadingSubfolder === subfolder.id ? (
                                         <div className="w-3 h-3 border border-current border-t-transparent rounded-full animate-spin" />
@@ -572,7 +570,7 @@ export default function Maps() {
                                       ) : (
                                         <ChevronRight className="w-3 h-3 flex-shrink-0" />
                                       )}
-                                      <FolderOpen className="w-3 h-3 flex-shrink-0" style={{ color: "#7965C1" }} />
+                                      <FolderOpen className="w-3 h-3 flex-shrink-0" style={{ color: "rgba(18, 26, 115, 1)" }} />
                                       <span className="truncate">{subfolder.name}</span>
                                     </button>
 
@@ -584,8 +582,8 @@ export default function Maps() {
                                             <button
                                               key={file.id}
                                               onClick={() => setSelectedFile(file)}
-                                              className="w-full flex items-center gap-2 px-2 py-1 rounded text-xs hover-elevate text-left"
-                                              style={{ color: "rgba(227, 208, 149, 0.6)", background: selectedFile?.id === file.id ? "rgba(247, 75, 138, 0.2)" : "transparent" }}
+                                              className="w-full flex items-center gap-2 px-2 py-1 rounded text-xs hover:bg-gray-100 text-left"
+                                              style={{ color: "rgba(18, 26, 115, 0.7)", background: selectedFile?.id === file.id ? "rgba(255, 230, 0, 0.2)" : "transparent" }}
                                             >
                                               <FileIcon className="w-3 h-3 flex-shrink-0" />
                                               <span className="truncate">{file.name}</span>
@@ -609,11 +607,11 @@ export default function Maps() {
                           <button
                             key={gmap.id}
                             onClick={() => setSelectedGoogleMap(gmap)}
-                            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover-elevate"
-                            style={{ color: "rgba(227, 208, 149, 0.9)", background: selectedGoogleMap?.id === gmap.id ? "rgba(0, 163, 141, 0.2)" : "transparent" }}
+                            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover:bg-gray-100"
+                            style={{ color: "rgba(18, 26, 115, 0.9)", background: selectedGoogleMap?.id === gmap.id ? "rgba(255, 230, 0, 0.2)" : "transparent" }}
                             data-testid={`google-map-${gmap.id}`}
                           >
-                            <Globe className="w-4 h-4" style={{ color: "#00A38D" }} />
+                            <Globe className="w-4 h-4" style={{ color: "rgba(18, 26, 115, 1)" }} />
                             <span className="truncate">{gmap.name}</span>
                           </button>
                         ))}
@@ -625,32 +623,32 @@ export default function Maps() {
             </div>
 
             {activeLayer?.type === "hazards" && (
-              <div className="mt-6 p-4 rounded-xl" style={{ background: "rgba(255, 255, 255, 0.05)" }}>
-                <h4 className="text-sm font-semibold mb-3" style={{ color: "#E3D095" }}>Hazard Legend</h4>
+              <div className="mt-6 p-4 rounded-lg" style={{ background: "#fef3c7", border: "1px solid #fbbf24" }}>
+                <h4 className="text-sm font-semibold mb-3" style={{ color: "rgba(18, 26, 115, 1)" }}>Hazard Legend</h4>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(227, 208, 149, 0.8)" }}>
+                  <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(18, 26, 115, 0.8)" }}>
                     <span className="w-3 h-3 rounded-full bg-[#DC3545]" /> Flood-Prone Areas
                   </div>
-                  <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(227, 208, 149, 0.8)" }}>
+                  <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(18, 26, 115, 0.8)" }}>
                     <span className="w-3 h-3 rounded-full bg-[#FFC107]" /> Landslide Zones
                   </div>
-                  <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(227, 208, 149, 0.8)" }}>
+                  <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(18, 26, 115, 0.8)" }}>
                     <span className="w-3 h-3 rounded-full bg-[#007BFF]" /> Storm Surge Areas
                   </div>
                 </div>
               </div>
             )}
 
-            <div className="mt-6 p-4 rounded-xl" style={{ background: "rgba(255, 255, 255, 0.05)" }}>
-              <h4 className="text-sm font-semibold mb-3" style={{ color: "#E3D095" }}>Quick Stats</h4>
+            <div className="mt-6 p-4 rounded-lg" style={{ background: "#f9fafb", border: "1px solid #e5e7eb" }}>
+              <h4 className="text-sm font-semibold mb-3" style={{ color: "rgba(18, 26, 115, 1)" }}>Quick Stats</h4>
               <div className="grid grid-cols-2 gap-3">
-                <div className="text-center p-3 rounded-lg" style={{ background: "rgba(247, 75, 138, 0.15)" }}>
-                  <div className="text-lg font-bold" style={{ color: "#F74B8A" }}>{hazardZones.length}</div>
-                  <div className="text-xs" style={{ color: "rgba(227, 208, 149, 0.6)" }}>Hazard Zones</div>
+                <div className="text-center p-3 rounded-lg" style={{ background: "#fef3c7", border: "1px solid #fbbf24" }}>
+                  <div className="text-lg font-bold" style={{ color: "rgba(18, 26, 115, 1)" }}>{hazardZones.length}</div>
+                  <div className="text-xs" style={{ color: "rgba(18, 26, 115, 0.7)" }}>Hazard Zones</div>
                 </div>
-                <div className="text-center p-3 rounded-lg" style={{ background: "rgba(0, 163, 141, 0.15)" }}>
-                  <div className="text-lg font-bold" style={{ color: "#00A38D" }}>{assets.length}</div>
-                  <div className="text-xs" style={{ color: "rgba(227, 208, 149, 0.6)" }}>Assets</div>
+                <div className="text-center p-3 rounded-lg" style={{ background: "#f0f9ff", border: "1px solid #bae6fd" }}>
+                  <div className="text-lg font-bold" style={{ color: "rgba(18, 26, 115, 1)" }}>{assets.length}</div>
+                  <div className="text-xs" style={{ color: "rgba(18, 26, 115, 0.7)" }}>Assets</div>
                 </div>
               </div>
             </div>
@@ -660,8 +658,8 @@ export default function Maps() {
         {!sidebarOpen && (
           <button
             onClick={() => setSidebarOpen(true)}
-            className="absolute left-0 top-4 z-20 p-3 rounded-r-xl"
-            style={{ background: "rgba(14, 33, 72, 0.95)", color: "#E3D095", borderRight: "1px solid rgba(121, 101, 193, 0.4)", borderTop: "1px solid rgba(121, 101, 193, 0.4)", borderBottom: "1px solid rgba(121, 101, 193, 0.4)" }}
+            className="absolute left-0 top-4 z-20 p-3 rounded-r-lg"
+            style={{ background: "white", color: "rgba(18, 26, 115, 1)", borderRight: "1px solid #e5e7eb", borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}
             data-testid="button-open-sidebar"
           >
             <ChevronRight className="w-5 h-5" />
@@ -672,15 +670,15 @@ export default function Maps() {
         <div className="flex-1 relative flex flex-col">
           {/* Search Bar */}
           <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md px-4">
-            <div className="relative" style={{ background: "rgba(14, 33, 72, 0.9)", backdropFilter: "blur(15px)", borderRadius: "40px", border: "2px solid rgba(121, 101, 193, 0.4)" }}>
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: "rgba(227, 208, 149, 0.6)" }} />
+            <div className="relative" style={{ background: "white", borderRadius: "40px", border: "1px solid #e5e7eb", boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)" }}>
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: "rgba(18, 26, 115, 0.7)" }} />
               <input
                 type="text"
                 placeholder="Search maps, places, documents..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent py-1 pl-12 pr-4 text-sm outline-none"
-                style={{ color: "#E3D095" }}
+                className="w-full bg-transparent py-2 pl-12 pr-4 text-sm outline-none"
+                style={{ color: "rgba(18, 26, 115, 1)" }}
                 data-testid="input-search"
               />
             </div>
@@ -729,19 +727,19 @@ export default function Maps() {
                 data-testid="google-map-iframe"
               />
             ) : activeLayer?.type === "panorama" ? (
-              <div className="w-full h-full flex flex-col bg-gray-900">
+              <div className="w-full h-full flex flex-col bg-white">
                 {selectedPanorama ? (
                   <div className="flex-1 flex flex-col">
-                    <div className="p-4 bg-gray-800 border-b border-gray-700 flex items-center justify-between gap-4 flex-wrap">
-                      <h2 className="text-xl font-bold text-yellow-400 truncate max-w-md">{selectedPanorama.name}</h2>
+                    <div className="p-4 bg-white border-b border-gray-200 flex items-center justify-between gap-4 flex-wrap">
+                      <h2 className="text-xl font-bold text-yellow-500 truncate max-w-md">{selectedPanorama.name}</h2>
                       <div className="flex items-center gap-3 flex-wrap">
                         <div className="flex items-center gap-2">
-                          <label htmlFor="panorama-view-type" className="text-sm text-gray-300 whitespace-nowrap">View Type:</label>
+                          <label htmlFor="panorama-view-type" className="text-sm text-gray-700 whitespace-nowrap">View Type:</label>
                           <select
                             id="panorama-view-type"
                             value={panoramaViewType}
                             onChange={(e) => setPanoramaViewType(e.target.value)}
-                            className="px-3 py-2 rounded-lg text-sm bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                            className="px-3 py-2 rounded-lg text-sm bg-white text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             data-testid="select-panorama-view-type"
                           >
                             {PANORAMA_VIEW_TYPES.map((type) => (
@@ -757,14 +755,14 @@ export default function Maps() {
                           <div className="flex items-center gap-2">
                             <button 
                               onClick={resetPanoramaView}
-                              className="px-3 py-2 rounded-lg text-sm bg-gray-700 text-white hover:bg-gray-600"
+                              className="px-3 py-2 rounded-lg text-sm bg-gray-200 text-gray-800 hover:bg-gray-300"
                             >
                               Reset View
                             </button>
                           </div>
                         )}
 
-                        <a href={selectedPanorama.webViewLink} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg text-sm bg-teal-600 text-white flex items-center gap-2 whitespace-nowrap" data-testid="link-open-panorama-drive">
+                        <a href={selectedPanorama.webViewLink} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg text-sm bg-blue-600 text-white flex items-center gap-2 whitespace-nowrap" data-testid="link-open-panorama-drive">
                           <Globe className="w-4 h-4" /> Open in Drive
                         </a>
                         <button
@@ -776,7 +774,7 @@ export default function Maps() {
                             setSelectedPanorama(null);
                             setPanoramaViewerReady(false);
                           }}
-                          className="p-2 rounded-lg text-gray-300 hover:text-white hover:bg-gray-700"
+                          className="p-2 rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100"
                           data-testid="button-close-panorama"
                         >
                           <X className="w-5 h-5" />
@@ -786,9 +784,9 @@ export default function Maps() {
 
                     {/* Panorama Settings Panel */}
                     {(panoramaViewType === "360-degree" || panoramaViewType === "spherical" || panoramaViewType === "cylindrical") && (
-                      <div className="p-3 bg-gray-800 border-b border-gray-700 flex flex-wrap gap-4 items-center">
+                      <div className="p-3 bg-gray-50 border-b border-gray-200 flex flex-wrap gap-4 items-center">
                         <div className="flex items-center gap-2">
-                          <label className="text-xs text-gray-400">Yaw:</label>
+                          <label className="text-xs text-gray-600">Yaw:</label>
                           <input
                             type="range"
                             min="-180"
@@ -797,11 +795,11 @@ export default function Maps() {
                             onChange={(e) => handlePanoramaChange('yaw', parseInt(e.target.value))}
                             className="w-24"
                           />
-                          <span className="text-xs text-white w-10">{panoramaSettings.yaw}°</span>
+                          <span className="text-xs text-gray-800 w-10">{panoramaSettings.yaw}°</span>
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <label className="text-xs text-gray-400">Pitch:</label>
+                          <label className="text-xs text-gray-600">Pitch:</label>
                           <input
                             type="range"
                             min="-90"
@@ -810,11 +808,11 @@ export default function Maps() {
                             onChange={(e) => handlePanoramaChange('pitch', parseInt(e.target.value))}
                             className="w-24"
                           />
-                          <span className="text-xs text-white w-10">{panoramaSettings.pitch}°</span>
+                          <span className="text-xs text-gray-800 w-10">{panoramaSettings.pitch}°</span>
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <label className="text-xs text-gray-400">Zoom:</label>
+                          <label className="text-xs text-gray-600">Zoom:</label>
                           <input
                             type="range"
                             min="1"
@@ -823,11 +821,11 @@ export default function Maps() {
                             onChange={(e) => handlePanoramaChange('zoom', parseInt(e.target.value))}
                             className="w-24"
                           />
-                          <span className="text-xs text-white w-10">{panoramaSettings.zoom}x</span>
+                          <span className="text-xs text-gray-800 w-10">{panoramaSettings.zoom}x</span>
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <label className="text-xs text-gray-400">FOV:</label>
+                          <label className="text-xs text-gray-600">FOV:</label>
                           <input
                             type="range"
                             min="30"
@@ -836,7 +834,7 @@ export default function Maps() {
                             onChange={(e) => handlePanoramaChange('fov', parseInt(e.target.value))}
                             className="w-24"
                           />
-                          <span className="text-xs text-white w-10">{panoramaSettings.fov}°</span>
+                          <span className="text-xs text-gray-800 w-10">{panoramaSettings.fov}°</span>
                         </div>
                       </div>
                     )}
@@ -873,11 +871,11 @@ export default function Maps() {
                     <div className="max-w-6xl mx-auto">
                       {panoramaData?.folders && panoramaData.folders.length > 0 && (
                         <div className="mb-6">
-                          <h3 className="text-lg font-semibold text-yellow-300 mb-3">Folders</h3>
+                          <h3 className="text-lg font-semibold text-yellow-500 mb-3">Folders</h3>
                           <div className="flex flex-wrap gap-2">
                             <button
                               onClick={() => setSelectedPanoramaFolder(null)}
-                              className={`px-4 py-2 rounded-lg text-sm transition-colors ${selectedPanoramaFolder === null ? 'bg-teal-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}
+                              className={`px-4 py-2 rounded-lg text-sm transition-colors ${selectedPanoramaFolder === null ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-800 hover:bg-gray-300'}`}
                               data-testid="button-all-panoramas"
                             >
                               All Images ({panoramaData.allImages?.length || 0})
@@ -886,7 +884,7 @@ export default function Maps() {
                               <button
                                 key={folder.id}
                                 onClick={() => setSelectedPanoramaFolder(folder.id)}
-                                className={`px-4 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 ${selectedPanoramaFolder === folder.id ? 'bg-teal-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}
+                                className={`px-4 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 ${selectedPanoramaFolder === folder.id ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-800 hover:bg-gray-300'}`}
                                 data-testid={`button-folder-${folder.id}`}
                               >
                                 <FolderOpen className="w-4 h-4" /> {folder.name}
@@ -896,19 +894,19 @@ export default function Maps() {
                         </div>
                       )}
 
-                      <h3 className="text-lg font-semibold text-yellow-300 mb-4">360° Panoramic Images</h3>
+                      <h3 className="text-lg font-semibold text-yellow-500 mb-4">360° Panoramic Images</h3>
                       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         {filteredPanoramaImages.map((image) => (
                           <button
                             key={image.id}
                             onClick={() => setSelectedPanorama(image)}
-                            className="group relative aspect-square rounded-xl overflow-hidden bg-gray-800 hover:ring-2 hover:ring-teal-500 transition-all"
+                            className="group relative aspect-square rounded-lg overflow-hidden bg-gray-100 hover:ring-2 hover:ring-blue-500 transition-all"
                             data-testid={`panorama-${image.id}`}
                           >
                             {image.thumbnailLink ? (
                               <img src={image.thumbnailLink.replace("=s220", "=s400")} alt={image.name} className="w-full h-full object-cover" />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center"><Eye className="w-12 h-12 text-gray-600" /></div>
+                              <div className="w-full h-full flex items-center justify-center"><Eye className="w-12 h-12 text-gray-400" /></div>
                             )}
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
                               <span className="text-white text-sm font-medium truncate">{image.name}</span>
@@ -917,39 +915,39 @@ export default function Maps() {
                         ))}
                       </div>
 
-                      <div className="mt-8 p-6 rounded-xl bg-gray-800 border border-gray-700">
-                        <h4 className="text-lg font-semibold text-yellow-300 mb-4">Panorama View Types</h4>
+                      <div className="mt-8 p-6 rounded-lg bg-gray-50 border border-gray-200">
+                        <h4 className="text-lg font-semibold text-yellow-500 mb-4">Panorama View Types</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                           <div className="space-y-3">
                             <div>
-                              <h5 className="font-medium text-teal-400 mb-1">360-Degree</h5>
-                              <p className="text-gray-300">Full spherical panorama with complete 360° horizontal and vertical viewing.</p>
+                              <h5 className="font-medium text-blue-600 mb-1">360-Degree</h5>
+                              <p className="text-gray-700">Full spherical panorama with complete 360° horizontal and vertical viewing.</p>
                             </div>
                             <div>
-                              <h5 className="font-medium text-teal-400 mb-1">Spherical</h5>
-                              <p className="text-gray-300">Interactive spherical view allowing exploration in all directions.</p>
+                              <h5 className="font-medium text-blue-600 mb-1">Spherical</h5>
+                              <p className="text-gray-700">Interactive spherical view allowing exploration in all directions.</p>
                             </div>
                             <div>
-                              <h5 className="font-medium text-teal-400 mb-1">Cylindrical</h5>
-                              <p className="text-gray-300">360° horizontal view with limited vertical range, ideal for landscapes.</p>
+                              <h5 className="font-medium text-blue-600 mb-1">Cylindrical</h5>
+                              <p className="text-gray-700">360° horizontal view with limited vertical range, ideal for landscapes.</p>
                             </div>
                             <div>
-                              <h5 className="font-medium text-teal-400 mb-1">Horizontal</h5>
-                              <p className="text-gray-300">Wide horizontal panorama with restricted vertical movement.</p>
+                              <h5 className="font-medium text-blue-600 mb-1">Horizontal</h5>
+                              <p className="text-gray-700">Wide horizontal panorama with restricted vertical movement.</p>
                             </div>
                           </div>
                           <div className="space-y-3">
                             <div>
-                              <h5 className="font-medium text-teal-400 mb-1">Vertical</h5>
-                              <p className="text-gray-300">Tall vertical panorama with restricted horizontal movement.</p>
+                              <h5 className="font-medium text-blue-600 mb-1">Vertical</h5>
+                              <p className="text-gray-700">Tall vertical panorama with restricted horizontal movement.</p>
                             </div>
                             <div>
-                              <h5 className="font-medium text-teal-400 mb-1">Wide-Angle</h5>
-                              <p className="text-gray-300">Standard wide-angle image display without sphere wrapping.</p>
+                              <h5 className="font-medium text-blue-600 mb-1">Wide-Angle</h5>
+                              <p className="text-gray-700">Standard wide-angle image display without sphere wrapping.</p>
                             </div>
                             <div>
-                              <h5 className="font-medium text-teal-400 mb-1">Planar</h5>
-                              <p className="text-gray-300">Flat 2D image view for standard photographs.</p>
+                              <h5 className="font-medium text-blue-600 mb-1">Planar</h5>
+                              <p className="text-gray-700">Flat 2D image view for standard photographs.</p>
                             </div>
                           </div>
                         </div>
@@ -960,21 +958,21 @@ export default function Maps() {
               </div>
             ) : selectedFile ? (
               <div className="w-full h-full flex flex-col">
-                <div className="p-4 flex items-center justify-between gap-4" style={{ background: "rgba(14, 33, 72, 0.9)", borderBottom: "1px solid rgba(121, 101, 193, 0.3)" }}>
+                <div className="p-4 flex items-center justify-between gap-4" style={{ background: "white", borderBottom: "1px solid #e5e7eb" }}>
                   <div className="flex items-center gap-3 min-w-0">
                     {(() => {
                       const FileIcon = getFileIcon(selectedFile.mimeType);
-                      return <FileIcon className="w-5 h-5 flex-shrink-0" style={{ color: "#00A38D" }} />;
+                      return <FileIcon className="w-5 h-5 flex-shrink-0" style={{ color: "rgba(18, 26, 115, 1)" }} />;
                     })()}
-                    <span className="font-medium truncate" style={{ color: "#E3D095" }}>{selectedFile.name}</span>
+                    <span className="font-medium truncate" style={{ color: "rgba(18, 26, 115, 1)" }}>{selectedFile.name}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     {selectedFile.webViewLink && (
-                      <a href={selectedFile.webViewLink} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-lg text-sm font-medium transition-all" style={{ background: "linear-gradient(135deg, #00A38D, #00A38DCC)", color: "white" }} data-testid="link-open-file">
+                      <a href={selectedFile.webViewLink} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-lg text-sm font-medium transition-all" style={{ background: "rgba(18, 26, 115, 1)", color: "white" }} data-testid="link-open-file">
                         Open in Drive
                       </a>
                     )}
-                    <button onClick={() => setSelectedFile(null)} className="p-2 rounded-lg hover-elevate" style={{ color: "#E3D095" }} data-testid="button-close-file">
+                    <button onClick={() => setSelectedFile(null)} className="p-2 rounded-lg hover:bg-gray-100" style={{ color: "rgba(18, 26, 115, 1)" }} data-testid="button-close-file">
                       <X className="w-5 h-5" />
                     </button>
                   </div>
@@ -985,29 +983,29 @@ export default function Maps() {
                       src={selectedFile.thumbnailLink.replace("=s220", "=s1000")}
                       alt={selectedFile.name}
                       className="max-w-full max-h-full object-contain rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                      style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}
-                      onClick={() => openImageModal(selectedFile.thumbnailLink!.replace("=s220", "=s1000"), selectedFile.name)}
+                      style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.1)" }}
+                      onClick={() => openImageModal(selectedFile.thumbnailLink.replace("=s220", "=s1000"), selectedFile.name)}
                     />
                   ) : selectedFile.webViewLink ? (
                     <iframe
                       src={selectedFile.webViewLink.replace("/view", "/preview")}
                       className="w-full h-full rounded-lg"
-                      style={{ border: "1px solid rgba(121, 101, 193, 0.3)", minHeight: "500px" }}
+                      style={{ border: "1px solid #e5e7eb", minHeight: "500px" }}
                       title={selectedFile.name}
                     />
                   ) : (
-                    <div className="text-center p-8 rounded-xl" style={{ background: "rgba(255, 255, 255, 0.05)" }}>
-                      <FileText className="w-16 h-16 mx-auto mb-4" style={{ color: "#00A38D" }} />
-                      <p style={{ color: "#E3D095" }}>Preview not available</p>
-                      <p className="text-sm mt-2" style={{ color: "rgba(227, 208, 149, 0.6)" }}>Click "Open in Drive" to view this file</p>
+                    <div className="text-center p-8 rounded-lg" style={{ background: "#f9fafb" }}>
+                      <FileText className="w-16 h-16 mx-auto mb-4" style={{ color: "rgba(18, 26, 115, 1)" }} />
+                      <p style={{ color: "rgba(18, 26, 115, 1)" }}>Preview not available</p>
+                      <p className="text-sm mt-2" style={{ color: "rgba(18, 26, 115, 0.7)" }}>Click "Open in Drive" to view this file</p>
                     </div>
                   )}
                 </div>
               </div>
             ) : layerFolders.length > 0 ? (
-              <div className="w-full h-full overflow-auto p-6" style={{ background: "linear-gradient(135deg, #1A1E32 0%, #0E2148 50%, #1A1E32 100%)" }}>
+              <div className="w-full h-full overflow-auto p-6" style={{ background: "white" }}>
                 <div className="max-w-6xl mx-auto">
-                  <h2 className="text-xl font-bold mb-6" style={{ color: "#E3D095" }}>{activeLayer?.name} Files</h2>
+                  <h2 className="text-xl font-bold mb-6" style={{ color: "rgba(18, 26, 115, 1)" }}>{activeLayer?.name} Files</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     {filteredFolders.flatMap((folder) =>
                       (folder.files || []).map((file) => {
@@ -1017,19 +1015,19 @@ export default function Maps() {
                           <button
                             key={file.id}
                             onClick={() => isImage && file.thumbnailLink ? openImageModal(file.thumbnailLink.replace("=s220", "=s1000"), file.name) : setSelectedFile(file)}
-                            className="p-4 rounded-xl text-left transition-all hover-elevate"
-                            style={{ background: "rgba(14, 33, 72, 0.85)", border: "1px solid rgba(121, 101, 193, 0.3)" }}
+                            className="p-4 rounded-lg text-left transition-all hover:shadow-md"
+                            style={{ background: "white", border: "1px solid #e5e7eb" }}
                             data-testid={`file-card-${file.id}`}
                           >
                             {file.thumbnailLink && isImage ? (
                               <div className="w-full h-32 rounded-lg mb-3 bg-cover bg-center" style={{ backgroundImage: `url(${file.thumbnailLink})` }} />
                             ) : (
-                              <div className="w-full h-32 rounded-lg mb-3 flex items-center justify-center" style={{ background: "rgba(0, 163, 141, 0.1)" }}>
-                                <FileIcon className="w-12 h-12" style={{ color: "#00A38D" }} />
+                              <div className="w-full h-32 rounded-lg mb-3 flex items-center justify-center" style={{ background: "rgba(18, 26, 115, 0.05)" }}>
+                                <FileIcon className="w-12 h-12" style={{ color: "rgba(18, 26, 115, 1)" }} />
                               </div>
                             )}
-                            <p className="font-medium text-sm truncate" style={{ color: "#E3D095" }}>{file.name}</p>
-                            <p className="text-xs mt-1 truncate" style={{ color: "rgba(227, 208, 149, 0.5)" }}>{folder.name}</p>
+                            <p className="font-medium text-sm truncate" style={{ color: "rgba(18, 26, 115, 1)" }}>{file.name}</p>
+                            <p className="text-xs mt-1 truncate" style={{ color: "rgba(18, 26, 115, 0.7)" }}>{folder.name}</p>
                           </button>
                         );
                       })
@@ -1038,13 +1036,13 @@ export default function Maps() {
                 </div>
               </div>
             ) : (
-              <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1A1E32 0%, #0E2148 50%, #1A1E32 100%)" }}>
-                <div className="rounded-2xl p-8 text-center max-w-lg mx-4" style={{ background: "rgba(14, 33, 72, 0.9)", border: "1px solid rgba(121, 101, 193, 0.4)" }}>
-                  <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6" style={{ background: "linear-gradient(135deg, #00A38D, #00A38DCC)" }}>
+              <div className="w-full h-full flex items-center justify-center" style={{ background: "white" }}>
+                <div className="rounded-lg p-8 text-center max-w-lg mx-4" style={{ background: "white", border: "1px solid #e5e7eb" }}>
+                  <div className="w-20 h-20 rounded-lg flex items-center justify-center mx-auto mb-6" style={{ background: "rgba(18, 26, 115, 1)" }}>
                     <FolderOpen className="w-10 h-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3" style={{ color: "#E3D095" }}>{activeLayer?.name}</h3>
-                  <p className="text-sm" style={{ color: "rgba(227, 208, 149, 0.7)" }}>
+                  <h3 className="text-xl font-bold mb-3" style={{ color: "rgba(18, 26, 115, 1)" }}>{activeLayer?.name}</h3>
+                  <p className="text-sm" style={{ color: "rgba(18, 26, 115, 0.7)" }}>
                     {activeLayer?.type === "google-open"
                       ? "Select a map from the sidebar to view the interactive Google Map."
                       : activeLayer?.type === "panorama"
@@ -1057,7 +1055,7 @@ export default function Maps() {
           </div>
 
           {/* Status Bar */}
-          <div className="flex items-center justify-between px-4 py-2 text-xs gap-4" style={{ background: "rgba(14, 33, 72, 0.95)", borderTop: "1px solid rgba(121, 101, 193, 0.3)", color: "rgba(227, 208, 149, 0.7)" }}>
+          <div className="flex items-center justify-between px-4 py-2 text-xs gap-4" style={{ background: "white", borderTop: "1px solid #e5e7eb", color: "rgba(18, 26, 115, 0.7)" }}>
             <div className="flex items-center gap-4">
               <span data-testid="text-coordinates">Lat: {mouseCoords.lat.toFixed(4)}, Lng: {mouseCoords.lng.toFixed(4)}</span>
               <span className="hidden sm:inline">|</span>
@@ -1076,25 +1074,25 @@ export default function Maps() {
       {imageModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0, 0, 0, 0.9)" }} onClick={closeImageModal}>
           <div className="relative max-w-7xl max-h-[90vh] w-full h-full flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-4 rounded-t-xl" style={{ background: "rgba(14, 33, 72, 0.95)", backdropFilter: "blur(15px)", border: "1px solid rgba(121, 101, 193, 0.4)", borderBottom: "none" }}>
-              <h3 className="font-bold text-lg truncate" style={{ color: "#E3D095" }}>{modalImageName}</h3>
+            <div className="flex items-center justify-between p-4 rounded-t-lg" style={{ background: "white", border: "1px solid #e5e7eb", borderBottom: "none" }}>
+              <h3 className="font-bold text-lg truncate" style={{ color: "rgba(18, 26, 115, 1)" }}>{modalImageName}</h3>
               <div className="flex items-center gap-2">
-                <button onClick={handleCopyImage} className="p-2 rounded-lg transition-all hover-elevate" style={{ background: "rgba(0, 163, 141, 0.2)", color: "#00A38D" }} title="Copy Image" data-testid="button-copy-image">
+                <button onClick={handleCopyImage} className="p-2 rounded-lg transition-all hover:bg-gray-100" style={{ background: "rgba(18, 26, 115, 0.1)", color: "rgba(18, 26, 115, 1)" }} title="Copy Image" data-testid="button-copy-image">
                   <Copy className="w-5 h-5" />
                 </button>
-                <button onClick={handleDownloadImage} className="p-2 rounded-lg transition-all hover-elevate" style={{ background: "rgba(0, 163, 141, 0.2)", color: "#00A38D" }} title="Download Image" data-testid="button-download-image">
+                <button onClick={handleDownloadImage} className="p-2 rounded-lg transition-all hover:bg-gray-100" style={{ background: "rgba(18, 26, 115, 0.1)", color: "rgba(18, 26, 115, 1)" }} title="Download Image" data-testid="button-download-image">
                   <Download className="w-5 h-5" />
                 </button>
-                <button onClick={handlePrintImage} className="p-2 rounded-lg transition-all hover-elevate" style={{ background: "rgba(0, 163, 141, 0.2)", color: "#00A38D" }} title="Print Image" data-testid="button-print-modal-image">
+                <button onClick={handlePrintImage} className="p-2 rounded-lg transition-all hover:bg-gray-100" style={{ background: "rgba(18, 26, 115, 0.1)", color: "rgba(18, 26, 115, 1)" }} title="Print Image" data-testid="button-print-modal-image">
                   <Printer className="w-5 h-5" />
                 </button>
-                <button onClick={closeImageModal} className="p-2 rounded-lg transition-all hover-elevate" style={{ color: "#E3D095" }} title="Close" data-testid="button-close-modal">
+                <button onClick={closeImageModal} className="p-2 rounded-lg transition-all hover:bg-gray-100" style={{ color: "rgba(18, 26, 115, 1)" }} title="Close" data-testid="button-close-modal">
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
-            <div className="flex-1 flex items-center justify-center p-8 rounded-b-xl overflow-auto" style={{ background: "rgba(14, 33, 72, 0.95)", backdropFilter: "blur(15px)", border: "1px solid rgba(121, 101, 193, 0.4)", borderTop: "none" }}>
-              <img ref={imageRef} src={modalImageUrl} alt={modalImageName} className="max-w-full max-h-full object-contain" style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.6)" }} />
+            <div className="flex-1 flex items-center justify-center p-8 rounded-b-lg overflow-auto" style={{ background: "white", border: "1px solid #e5e7eb", borderTop: "none" }}>
+              <img ref={imageRef} src={modalImageUrl} alt={modalImageName} className="max-w-full max-h-full object-contain" style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.1)" }} />
             </div>
           </div>
         </div>

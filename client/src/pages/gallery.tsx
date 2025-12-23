@@ -108,7 +108,7 @@ function ImageModal({
                 download
                 className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors"
                 style={{
-                  background: "rgba(255, 255, 255, 0.2)",
+                  background: "rgba(18, 26, 115, 1)",
                   color: "white",
                 }}
                 data-testid="button-download-image"
@@ -124,8 +124,8 @@ function ImageModal({
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors"
                 style={{
-                  background: "rgba(255, 255, 255, 0.2)",
-                  color: "white",
+                  background: "rgba(255, 230, 0, 1)",
+                  color: "rgba(18, 26, 115, 1)",
                 }}
                 data-testid="button-open-image"
               >
@@ -204,40 +204,38 @@ export default function Gallery() {
   };
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{ background: "linear-gradient(135deg, #f8f0fc, #e6e6fa)" }}
-    >
+    <div className="min-h-screen flex flex-col" style={{ background: "white" }}>
       <BackgroundPattern />
       <Header title="PHOTO GALLERY" showBack />
 
       <main className="flex-1 relative z-10 px-4 md:px-8 py-8">
         <div className="max-w-7xl mx-auto">
           <div
-            className="rounded-3xl p-6 md:p-8 shadow-2xl"
+            className="rounded-xl p-6 md:p-8"
             style={{
-              background: "linear-gradient(135deg, #DDA0DD, #DA70D6)",
-              border: "1px solid #BA55D3",
+              background: "white",
+              border: "1px solid #e5e7eb",
+              boxShadow:
+                "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
             }}
           >
             <div
-              className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b-2"
-              style={{ borderColor: "rgba(186, 85, 211, 0.5)" }}
+              className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b"
+              style={{ borderColor: "#e5e7eb" }}
             >
               <div className="flex items-center gap-4">
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center shadow-md"
+                  className="w-12 h-12 rounded-lg flex items-center justify-center"
                   style={{
-                    background: "linear-gradient(135deg, #9370DB, #8A2BE2)",
+                    background: "rgba(18, 26, 115, 1)",
                   }}
                 >
                   <FileText className="w-6 h-6 text-white" />
                 </div>
                 <h2
-                  className="text-2xl md:text-3xl font-extrabold"
+                  className="text-2xl md:text-3xl font-bold"
                   style={{
-                    color: "#4B0082",
-                    textShadow: "0 1px 2px rgba(255, 255, 255, 0.3)",
+                    color: "rgba(18, 26, 115, 1)",
                   }}
                 >
                   Photo Gallery
@@ -247,20 +245,23 @@ export default function Gallery() {
                 value={searchQuery}
                 onChange={setSearchQuery}
                 placeholder="Search photos..."
-                className="bg-white/90 border-2 border-[#DDA0DD] focus:border-[#9370DB]"
+                className="bg-white border-gray-300 focus:border-rgba(18, 26, 115, 1)"
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
               <div
-                className="rounded-xl p-4 lg:col-span-1 shadow-inner"
-                style={{ background: "rgba(255, 255, 255, 0.3)" }}
+                className="rounded-lg p-4 lg:col-span-1"
+                style={{ background: "white", border: "1px solid #e5e7eb" }}
               >
                 <h3
                   className="font-semibold mb-4 flex items-center gap-2"
-                  style={{ color: "#4B0082" }}
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                 >
-                  <Folder className="w-5 h-5" style={{ color: "#8A2BE2" }} />
+                  <Folder
+                    className="w-5 h-5"
+                    style={{ color: "rgba(18, 26, 115, 1)" }}
+                  />
                   Categories
                 </h3>
 
@@ -269,7 +270,7 @@ export default function Gallery() {
                 ) : folders.length === 0 ? (
                   <p
                     className="text-sm text-center py-8"
-                    style={{ color: "rgba(75, 0, 130, 0.7)" }}
+                    style={{ color: "rgba(18, 26, 115, 0.7)" }}
                   >
                     No categories available
                   </p>
@@ -285,8 +286,8 @@ export default function Gallery() {
                           <div className="flex items-center gap-1">
                             <CollapsibleTrigger asChild>
                               <button
-                                className="p-1 hover:bg-white rounded transition-colors"
-                                style={{ color: "#4B0082" }}
+                                className="p-1 hover:bg-gray-100 rounded transition-colors"
+                                style={{ color: "rgba(18, 26, 115, 1)" }}
                               >
                                 {openFolders.has(folder.id) ? (
                                   <ChevronDown className="w-4 h-4" />
@@ -297,8 +298,8 @@ export default function Gallery() {
                             </CollapsibleTrigger>
                             <button
                               onClick={() => setSelectedFolder(folder.id)}
-                              className={`flex-1 flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-left ${selectedFolder === folder.id ? "bg-[#DDA0DD]/50" : "hover:bg-white/50"}`}
-                              style={{ color: "#4B0082" }}
+                              className={`flex-1 flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-left ${selectedFolder === folder.id ? "bg-[rgba(18,26,115,0.1)]" : "hover:bg-gray-100"}`}
+                              style={{ color: "rgba(18, 26, 115, 1)" }}
                               data-testid={`folder-${folder.id}`}
                             >
                               <Folder
@@ -306,8 +307,8 @@ export default function Gallery() {
                                 style={{
                                   color:
                                     selectedFolder === folder.id
-                                      ? "#4B0082"
-                                      : "#9370DB",
+                                      ? "rgba(18, 26, 115, 1)"
+                                      : "rgba(18, 26, 115, 1)",
                                 }}
                               />
                               <span className="text-sm font-medium truncate">
@@ -333,8 +334,10 @@ export default function Gallery() {
                                           subfolder.subfolders.length > 0 && (
                                             <CollapsibleTrigger asChild>
                                               <button
-                                                className="p-1 hover:bg-white/50 rounded transition-colors"
-                                                style={{ color: "#4B0082" }}
+                                                className="p-1 hover:bg-gray-100/50 rounded transition-colors"
+                                                style={{
+                                                  color: "rgba(18, 26, 115, 1)",
+                                                }}
                                               >
                                                 {openSubfolders.has(
                                                   subfolder.id,
@@ -350,8 +353,10 @@ export default function Gallery() {
                                           onClick={() =>
                                             setSelectedFolder(subfolder.id)
                                           }
-                                          className={`flex-1 flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-left ${selectedFolder === subfolder.id ? "bg-[#DDA0DD]/40" : "hover:bg-white/50"} ${!(subfolder.subfolders && subfolder.subfolders.length > 0) ? "ml-5" : ""}`}
-                                          style={{ color: "#4B0082" }}
+                                          className={`flex-1 flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-left ${selectedFolder === subfolder.id ? "bg-[rgba(18,26,115,0.1)]" : "hover:bg-gray-100"} ${!(subfolder.subfolders && subfolder.subfolders.length > 0) ? "ml-5" : ""}`}
+                                          style={{
+                                            color: "rgba(18, 26, 115, 1)",
+                                          }}
                                           data-testid={`subfolder-${subfolder.id}`}
                                         >
                                           <Folder
@@ -359,8 +364,8 @@ export default function Gallery() {
                                             style={{
                                               color:
                                                 selectedFolder === subfolder.id
-                                                  ? "#4B0082"
-                                                  : "#9370DB",
+                                                  ? "rgba(18, 26, 115, 1)"
+                                                  : "rgba(18, 26, 115, 1)",
                                             }}
                                           />
                                           <span className="text-sm font-medium truncate">
@@ -381,8 +386,11 @@ export default function Gallery() {
                                                       childFolder.id,
                                                     )
                                                   }
-                                                  className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-left ${selectedFolder === childFolder.id ? "bg-[#DDA0DD]/30" : "hover:bg-white/40"}`}
-                                                  style={{ color: "#4B0082" }}
+                                                  className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-left ${selectedFolder === childFolder.id ? "bg-[rgba(18,26,115,0.1)]" : "hover:bg-gray-100"}`}
+                                                  style={{
+                                                    color:
+                                                      "rgba(18, 26, 115, 1)",
+                                                  }}
                                                   data-testid={`child-folder-${childFolder.id}`}
                                                 >
                                                   <Folder
@@ -391,8 +399,8 @@ export default function Gallery() {
                                                       color:
                                                         selectedFolder ===
                                                         childFolder.id
-                                                          ? "#4B0082"
-                                                          : "#9370DB",
+                                                          ? "rgba(18, 26, 115, 1)"
+                                                          : "rgba(18, 26, 115, 1)",
                                                     }}
                                                   />
                                                   <span className="text-sm font-medium truncate">
@@ -440,10 +448,10 @@ export default function Gallery() {
                       <div
                         key={image.id}
                         onClick={() => setSelectedImage(idx)}
-                        className="group relative rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-md"
+                        className="group relative rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-lg"
                         style={{
-                          background: "linear-gradient(135deg, #E6E6FA, #DDA0DD)",
-                          border: "1px solid #BA55D3",
+                          background: "white",
+                          border: "1px solid #e5e7eb",
                         }}
                         data-testid={`image-card-${image.id}`}
                       >
@@ -451,7 +459,7 @@ export default function Gallery() {
                           <img
                             src={image.thumbnailLink || "/placeholder.jpg"}
                             alt={image.name}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                             loading="lazy"
                           />
                         </div>
@@ -460,7 +468,7 @@ export default function Gallery() {
                           className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end"
                           style={{
                             background:
-                              "linear-gradient(to top, rgba(75, 0, 130, 0.8) 0%, transparent 50%)",
+                              "linear-gradient(to top, rgba(18, 26, 115, 0.8) 0%, transparent 50%)",
                           }}
                         >
                           <div className="p-3 w-full">

@@ -209,9 +209,9 @@ function SidebarFolderItem({
           onSelectFolder(folderId);
         }}
         className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
-          isSelected ? "bg-[#FFEAA7]/30" : "hover:bg-white/10"
+          isSelected ? "bg-[rgba(18,26,115,0.1)]" : "hover:bg-gray-100"
         }`}
-        style={{ paddingLeft: `${12 + level * 16}px`, color: "#5D4037" }}
+        style={{ paddingLeft: `${12 + level * 16}px`, color: "rgba(18, 26, 115, 1)" }}
         data-testid={`folder-${folderId}`}
       >
         {isExpanded ? (
@@ -220,9 +220,9 @@ function SidebarFolderItem({
           <ChevronRight className="w-4 h-4" />
         )}
         {isExpanded ? (
-          <FolderOpen className="w-5 h-5" style={{ color: "#D68A3D" }} />
+          <FolderOpen className="w-5 h-5" style={{ color: "rgba(18, 26, 115, 1)" }} />
         ) : (
-          <Folder className="w-5 h-5" style={{ color: "#D68A3D" }} />
+          <Folder className="w-5 h-5" style={{ color: "rgba(18, 26, 115, 1)" }} />
         )}
         <span className="font-medium text-sm truncate">{folderName}</span>
       </button>
@@ -231,7 +231,7 @@ function SidebarFolderItem({
         <div>
           {subfoldersLoading ? (
             <div className="flex justify-center py-2">
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
             </div>
           ) : (
             subfolders.map((subfolder) => (
@@ -513,7 +513,7 @@ export default function Documents() {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "linear-gradient(135deg, #FFF8E1, #FFECB3)" }}
+      style={{ background: "white" }}
     >
       <BackgroundPattern />
       <Header title="DOCUMENT MANAGEMENT" showBack />
@@ -521,30 +521,30 @@ export default function Documents() {
       <main className="flex-1 relative z-10 px-4 md:px-8 py-8">
         <div className="max-w-7xl mx-auto">
           <div
-            className="rounded-3xl p-6 md:p-8 shadow-2xl"
+            className="rounded-xl p-6 md:p-8"
             style={{
-              background: "rgba(255, 255, 255, 0.95)",
-              border: "1px solid rgba(214, 138, 61, 0.3)",
+              background: "white",
+              border: "1px solid #e5e7eb",
+              boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
             }}
           >
             <div
-              className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b-2"
-              style={{ borderColor: "rgba(214, 138, 61, 0.3)" }}
+              className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-6 border-b"
+              style={{ borderColor: "#e5e7eb" }}
             >
               <div className="flex items-center gap-4">
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center shadow-md"
+                  className="w-12 h-12 rounded-lg flex items-center justify-center"
                   style={{
-                    background: "linear-gradient(135deg, #FFEAA7, #FFD54F)",
-                    border: "1px solid #D68A3D",
+                    background: "rgba(18, 26, 115, 1)",
                   }}
                 >
-                  <FileText className="w-6 h-6 text-[#5D4037]" />
+                  <FileText className="w-6 h-6 text-white" />
                 </div>
                 <h2
-                  className="text-2xl md:text-3xl font-extrabold"
+                  className="text-2xl md:text-3xl font-bold"
                   style={{
-                    color: "#5D4037",
+                    color: "rgba(18, 26, 115, 1)",
                   }}
                 >
                   Document Management
@@ -554,20 +554,20 @@ export default function Documents() {
                 value={searchQuery}
                 onChange={setSearchQuery}
                 placeholder="Search documents..."
-                className="bg-white border-2 border-[#FFEAA7] focus:border-[#FFD54F]"
+                className="bg-white border-gray-300 focus:border-rgba(18, 26, 115, 1)"
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div
-                className="rounded-xl p-4 lg:col-span-1 max-h-[600px] overflow-y-auto shadow-inner"
-                style={{ background: "rgba(255, 236, 179, 0.3)" }}
+                className="rounded-lg p-4 lg:col-span-1 max-h-[600px] overflow-y-auto"
+                style={{ background: "#f9fafb", border: "1px solid #e5e7eb" }}
               >
                 <h3
                   className="font-semibold mb-4 flex items-center gap-2"
-                  style={{ color: "#5D4037" }}
+                  style={{ color: "rgba(18, 26, 115, 1)" }}
                 >
-                  <Folder className="w-5 h-5" style={{ color: "#D68A3D" }} />
+                  <Folder className="w-5 h-5" style={{ color: "rgba(18, 26, 115, 1)" }} />
                   Folders
                 </h3>
 
@@ -576,7 +576,7 @@ export default function Documents() {
                 ) : rootFolders.length === 0 ? (
                   <p
                     className="text-sm text-center py-8"
-                    style={{ color: "rgba(93, 64, 55, 0.7)" }}
+                    style={{ color: "rgba(18, 26, 115, 0.7)" }}
                   >
                     No folders available
                   </p>
@@ -598,14 +598,14 @@ export default function Documents() {
               </div>
 
               <div
-                className="rounded-xl p-6 lg:col-span-2 shadow-inner"
-                style={{ background: "rgba(255, 255, 255, 0.7)" }}
+                className="rounded-lg p-6 lg:col-span-2"
+                style={{ background: "white", border: "1px solid #e5e7eb" }}
               >
                 {selectedFile ? (
                   <div className="space-y-6">
                     <div className="flex items-start gap-4">
                       <div
-                        className="w-16 h-16 rounded-xl flex items-center justify-center text-lg font-bold text-white shadow-md"
+                        className="w-16 h-16 rounded-lg flex items-center justify-center text-lg font-bold text-white"
                         style={{
                           background: getFileTypeConfig(
                             selectedFile.mimeType || "",
@@ -621,14 +621,14 @@ export default function Documents() {
                       <div className="flex-1">
                         <h3
                           className="text-xl font-bold mb-1"
-                          style={{ color: "#5D4037" }}
+                          style={{ color: "rgba(18, 26, 115, 1)" }}
                           data-testid="text-file-name"
                         >
                           {selectedFile.name}
                         </h3>
                         <p
                           className="text-sm"
-                          style={{ color: "rgba(93, 64, 55, 0.7)" }}
+                          style={{ color: "rgba(18, 26, 115, 0.7)" }}
                         >
                           {selectedFile.mimeType}
                         </p>
@@ -636,19 +636,19 @@ export default function Documents() {
                     </div>
 
                     <div
-                      className="grid grid-cols-2 gap-4 p-4 rounded-xl"
-                      style={{ background: "rgba(255, 234, 167, 0.5)" }}
+                      className="grid grid-cols-2 gap-4 p-4 rounded-lg"
+                      style={{ background: "#fef3c7", border: "1px solid #fbbf24" }}
                     >
                       <div>
                         <p
                           className="text-xs mb-1"
-                          style={{ color: "rgba(93, 64, 55, 0.7)" }}
+                          style={{ color: "rgba(18, 26, 115, 0.7)" }}
                         >
                           Size
                         </p>
                         <p
                           className="font-semibold"
-                          style={{ color: "#5D4037" }}
+                          style={{ color: "rgba(18, 26, 115, 1)" }}
                         >
                           {formatFileSize(selectedFile.size)}
                         </p>
@@ -656,13 +656,13 @@ export default function Documents() {
                       <div>
                         <p
                           className="text-xs mb-1"
-                          style={{ color: "rgba(93, 64, 55, 0.7)" }}
+                          style={{ color: "rgba(18, 26, 115, 0.7)" }}
                         >
                           Modified
                         </p>
                         <p
                           className="font-semibold"
-                          style={{ color: "#5D4037" }}
+                          style={{ color: "rgba(18, 26, 115, 1)" }}
                         >
                           {selectedFile.modifiedTime
                             ? new Date(
@@ -679,8 +679,8 @@ export default function Documents() {
                           href={selectedFile.webViewLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
-                          style={{ background: "#FFD54F", color: "#5D4037" }}
+                          className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all"
+                          style={{ background: "rgba(18, 26, 115, 1)", color: "white" }}
                           data-testid="button-view-file"
                         >
                           <Eye className="w-4 h-4" />
@@ -691,11 +691,11 @@ export default function Documents() {
                         <a
                           href={selectedFile.webContentLink}
                           download
-                          className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                          className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all"
                           style={{
-                            background: "rgba(214, 138, 61, 0.2)",
-                            color: "#5D4037",
-                            border: "1px solid rgba(214, 138, 61, 0.3)",
+                            background: "rgba(255, 230, 0, 1)",
+                            color: "rgba(18, 26, 115, 1)",
+                            border: "1px solid rgba(18, 26, 115, 0.2)",
                           }}
                           data-testid="button-download-file"
                         >
@@ -710,17 +710,17 @@ export default function Documents() {
                     <div className="mb-6">
                       <h3
                         className="text-xl font-bold mb-2 flex items-center gap-2"
-                        style={{ color: "#5D4037" }}
+                        style={{ color: "rgba(18, 26, 115, 1)" }}
                       >
                         <FolderOpen
                           className="w-5 h-5"
-                          style={{ color: "#D68A3D" }}
+                          style={{ color: "rgba(18, 26, 115, 1)" }}
                         />
                         {selectedFolderName}
                       </h3>
                       <p
                         className="text-sm"
-                        style={{ color: "rgba(93, 64, 55, 0.7)" }}
+                        style={{ color: "rgba(18, 26, 115, 0.7)" }}
                       >
                         {documentFiles.length} document
                         {documentFiles.length !== 1 ? "s" : ""}
@@ -752,9 +752,9 @@ export default function Documents() {
                               <div key={type}>
                                 <h4
                                   className="text-lg font-bold mb-4 flex items-center gap-2"
-                                  style={{ color: "#5D4037" }}
+                                  style={{ color: "rgba(18, 26, 115, 1)" }}
                                 >
-                                  <div style={{ color: "#D68A3D" }}>
+                                  <div style={{ color: "rgba(18, 26, 115, 1)" }}>
                                     {group.icon}
                                   </div>
                                   {group.name}{" "}
@@ -772,47 +772,42 @@ export default function Documents() {
                                     return (
                                       <div
                                         key={file.id}
-                                        className="group relative rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-md"
+                                        className="group relative rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-lg"
                                         style={{
-                                          background:
-                                            "rgba(255, 255, 255, 0.9)",
-                                          border:
-                                            "1px solid rgba(214, 138, 61, 0.3)",
+                                          background: "white",
+                                          border: "1px solid #e5e7eb",
                                         }}
                                         onClick={() => setSelectedFile(file)}
                                         data-testid={`file-card-${file.id}`}
                                       >
-                                        <div className="p-5">
-                                          <div className="flex items-center justify-center mb-4">
+                                        <div className="p-4">
+                                          <div className="flex items-center justify-center mb-3">
                                             <div
-                                              className="w-12 h-12 rounded-lg flex items-center justify-center text-xs font-bold text-white shadow-sm"
+                                              className="w-10 h-10 rounded-md flex items-center justify-center text-xs font-bold text-white"
                                               style={{
-                                                background:
-                                                  fileTypeConfig.color,
+                                                background: fileTypeConfig.color,
                                               }}
                                             >
                                               {fileTypeConfig.icon.slice(0, 4)}
                                             </div>
                                           </div>
                                           <h3
-                                            className="font-semibold text-white text-center truncate text-sm"
-                                            style={{ color: "#5D4037" }}
+                                            className="font-semibold text-center truncate text-sm"
+                                            style={{ color: "rgba(18, 26, 115, 1)" }}
                                           >
                                             {file.name}
                                           </h3>
-                                          <div className="flex items-center justify-between mt-3 text-xs">
+                                          <div className="flex items-center justify-between mt-2 text-xs">
                                             <span
                                               style={{
-                                                color:
-                                                  "rgba(93, 64, 55, 0.7)",
+                                                color: "rgba(18, 26, 115, 0.7)",
                                               }}
                                             >
                                               {formatFileSize(file.size)}
                                             </span>
                                             <span
                                               style={{
-                                                color:
-                                                  "rgba(93, 64, 55, 0.7)",
+                                                color: "rgba(18, 26, 115, 0.7)",
                                               }}
                                             >
                                               {fileTypeConfig.icon}
@@ -834,11 +829,11 @@ export default function Documents() {
                             <div>
                               <h4
                                 className="text-lg font-bold mb-4 flex items-center gap-2"
-                                style={{ color: "#5D4037" }}
+                                style={{ color: "rgba(18, 26, 115, 1)" }}
                               >
                                 <FileIcon
                                   className="w-5 h-5"
-                                  style={{ color: "#D68A3D" }}
+                                  style={{ color: "rgba(18, 26, 115, 1)" }}
                                 />
                                 Other Documents{" "}
                                 <span className="text-sm font-normal opacity-75">
@@ -855,19 +850,18 @@ export default function Documents() {
                                   return (
                                     <div
                                       key={file.id}
-                                      className="group relative rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-md"
+                                      className="group relative rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-lg"
                                       style={{
-                                        background: "rgba(255, 255, 255, 0.9)",
-                                        border:
-                                          "1px solid rgba(214, 138, 61, 0.3)",
+                                        background: "white",
+                                        border: "1px solid #e5e7eb",
                                       }}
                                       onClick={() => setSelectedFile(file)}
                                       data-testid={`file-card-${file.id}`}
                                     >
-                                      <div className="p-5">
-                                        <div className="flex items-center justify-center mb-4">
+                                      <div className="p-4">
+                                        <div className="flex items-center justify-center mb-3">
                                           <div
-                                            className="w-12 h-12 rounded-lg flex items-center justify-center text-xs font-bold text-white shadow-sm"
+                                            className="w-10 h-10 rounded-md flex items-center justify-center text-xs font-bold text-white"
                                             style={{
                                               background: fileTypeConfig.color,
                                             }}
@@ -876,22 +870,22 @@ export default function Documents() {
                                           </div>
                                         </div>
                                         <h3
-                                          className="font-semibold text-white text-center truncate text-sm"
-                                          style={{ color: "#5D4037" }}
+                                          className="font-semibold text-center truncate text-sm"
+                                          style={{ color: "rgba(18, 26, 115, 1)" }}
                                         >
                                           {file.name}
                                         </h3>
-                                        <div className="flex items-center justify-between mt-3 text-xs">
+                                        <div className="flex items-center justify-between mt-2 text-xs">
                                           <span
                                             style={{
-                                              color: "rgba(93, 64, 55, 0.7)",
+                                              color: "rgba(18, 26, 115, 0.7)",
                                             }}
                                           >
                                             {formatFileSize(file.size)}
                                           </span>
                                           <span
                                             style={{
-                                              color: "rgba(93, 64, 55, 0.7)",
+                                              color: "rgba(18, 26, 115, 0.7)",
                                             }}
                                           >
                                             {fileTypeConfig.icon}
